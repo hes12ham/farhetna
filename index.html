@@ -254,6 +254,10 @@ p.empty:only-child::after{content:"";display:block;width:140px;height:8px;margin
 }
 @media print{*{animation:none!important;transition:none!important}}
 .fab{bottom:64px!important}@media(max-width:640px){.fab{bottom:68px!important;padding:8px 14px;font-size:13px}}
+.card form.g{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));align-items:center}
+.card form.g input,.card form.g select{width:100%;padding:9px 10px;border:1px solid var(--ln);border-radius:10px;font:inherit}
+.btn.sm{padding:5px 10px;font-size:12px}
+td input:not([type=checkbox]){width:100%;min-width:120px;padding:6px 8px;border:1px solid var(--ln);border-radius:8px;font:inherit}
 
 .pbar{display:flex;gap:10px;align-items:center;margin:6px 0}.nop{width:34px;text-align:center}.nop input{width:18px;height:18px}#pv{display:none}.pbox:empty{display:none}.pbox .grid{margin-bottom:6px}.pbox h3,.view h3{margin:14px 0 6px;font-size:16px}
 @media print{body.pp #app,body.pp .sb,body.pp .toast{display:none!important}body.pp #pv{display:block!important;padding:12px}.nop,.pbar{display:none!important}.tabs,.sb,.toast,.back,.acts,.plus,.addt,button.x,.top .pic{display:none!important}body{background:#fff}.card{box-shadow:none;border:1px solid #ccc}}
@@ -588,17 +592,47 @@ function applyRO(){const sec=curSec();if(!sec||!me)return;const E=can(sec,'edit'
  if(!A)hide('.plus,.addt,.card.new,.addr');if(!D)hide('button.x,button.lnk')}
 
 /* ---- المستخدمون (لمدير النظام) ---- */
-function usersView(v){v.append(el('p','note','تعيين أدوار المستخدمين وتفعيل الحسابات وإيقافها. التغيير يسري فورًا على صلاحيات الحساب في قاعدة البيانات. لا يمكنك تعديل دورك أنت.'));
- const box=el('div');box.append(el('p','empty','جارٍ التحميل…'));v.append(box);
+function usersView(v){
+ v.append(el('p','note','أضف مستخدمين جدد وحدّد دور كل واحد. الصلاحيات تُحدَّد حسب الدور (من مصفوفة الصلاحيات أسفل الصفحة) وتسري فورًا في قاعدة البيانات. لا يمكنك تعديل دورك أنت.'));
+ const box=el('div');let load;
+ const add=el('div','card');add.append(el('h3','','➕ إضافة مستخدم'));
+ const fm=el('form','g');const mk=(ph,type,dir,ac)=>{const i=el('input');i.type=type;i.placeholder=ph;i.setAttribute('aria-label',ph);i.autocomplete=ac||'off';if(dir)i.dir=dir;return i};
+ const nm=mk('الاسم الكامل','text'),em=mk('الإيميل','email','ltr'),pw=mk('كلمة مرور مؤقتة (6 أحرف على الأقل)','text','ltr','new-password');
+ nm.required=em.required=pw.required=true;pw.minLength=6;
+ const rl=el('select');rl.setAttribute('aria-label','الدور');Object.keys(ROLES).forEach(k=>{const o=el('option','',ROLES[k]);o.value=k;rl.append(o)});rl.value='viewer';
+ const lb=el('label','','مفعّل فورًا ');const ac=el('input');ac.type='checkbox';ac.checked=true;lb.append(ac);
+ const go=el('button','btn','إضافة');go.type='submit';const msg=el('p','note hide');msg.setAttribute('role','status');
+ fm.append(nm,em,pw,rl,lb,go);add.append(fm,msg);
+ const say=(t,bad)=>{msg.textContent=t;msg.classList.remove('hide');msg.classList.toggle('warn',!!bad)};
+ fm.onsubmit=async ev=>{ev.preventDefault();go.disabled=true;msg.classList.add('hide');
+  try{const email=em.value.trim().toLowerCase(),name=nm.value.trim();
+   const j=await http('/auth/v1/signup',{method:'POST',auth:false,body:{email,password:pw.value,data:{full_name:name}}});
+   const u=j&&(j.user||j);if(!u||!u.id)throw new Error('لم يتم إنشاء الحساب');
+   if(Array.isArray(u.identities)&&!u.identities.length)throw new Error('هذا الإيميل مسجّل بالفعل');
+   let row=null;for(let i=0;i<6&&!row;i++){const r=await api('/rest/v1/profiles?select=id&id=eq.'+u.id);row=r[0];if(!row)await new Promise(z=>setTimeout(z,500))}
+   if(!row)throw new Error('تم إنشاء الحساب لكن لم يظهر ملفه بعد. حدّث الصفحة ثم اضبط دوره من الجدول.');
+   await api('/rest/v1/profiles?id=eq.'+u.id,{method:'PATCH',headers:Hmin,body:{role:rl.value,active:ac.checked,full_name:name}});
+   const needs=!u.email_confirmed_at&&!u.confirmed_at;
+   say('تمت إضافة '+email+' بدور «'+ROLES[rl.value]+'»'+(needs?'. قد تصله رسالة تأكيد على الإيميل ويجب أن يفعّلها قبل أول دخول (حسب إعدادات Supabase).':'. يمكنه الدخول بكلمة المرور المؤقتة.'));
+   fm.reset();rl.value='viewer';ac.checked=true;toast('تمت إضافة المستخدم');load()
+  }catch(e){say(AMSG(e),true)}go.disabled=false};
+ v.append(add,box);
+ load=()=>{box.textContent='';box.append(el('p','empty','جارٍ التحميل…'));
  api('/rest/v1/profiles?select=id,full_name,email,role,active,created_at&order=created_at').then(L=>{box.textContent='';
-  const w=el('div','wrap'),t=el('table'),hd=el('thead'),tr=el('tr');['الاسم','الإيميل','الدور','مفعّل'].forEach(h=>tr.append(el('th','',h)));hd.append(tr);t.append(hd);const b=el('tbody');
-  L.forEach(u=>{const r=el('tr'),self=u.id===me.id,em=el('td','',u.email||'—');em.dir='ltr';r.append(el('td','',u.full_name||'—'),em);
+  const w=el('div','wrap'),t=el('table'),hd=el('thead'),tr=el('tr');['الاسم','الإيميل','الدور','مفعّل',''].forEach(h=>tr.append(el('th','',h)));hd.append(tr);t.append(hd);const b=el('tbody');
+  L.forEach(u=>{const r=el('tr'),self=u.id===me.id,em2=el('td','',u.email||'—');em2.dir='ltr';
+   const ni=el('input');ni.value=u.full_name||'';ni.setAttribute('aria-label','اسم '+(u.email||''));
+   ni.onchange=async()=>{const x=ni.value.trim();try{await api('/rest/v1/profiles?id=eq.'+u.id,{method:'PATCH',headers:Hmin,body:{full_name:x}});u.full_name=x;toast('تم تحديث الاسم')}catch(e){ni.value=u.full_name||'';toast(e.message)}};
+   const nt=el('td');nt.append(ni);r.append(nt,em2);
    const sl=el('select');Object.keys(ROLES).forEach(k=>{const o=el('option','',ROLES[k]);o.value=k;sl.append(o)});sl.value=u.role;sl.disabled=self;sl.setAttribute('aria-label','دور '+(u.email||u.full_name||''));
    sl.onchange=async()=>{try{await api('/rest/v1/profiles?id=eq.'+u.id,{method:'PATCH',headers:Hmin,body:{role:sl.value}});u.role=sl.value;toast('تم تغيير الدور')}catch(e){sl.value=u.role;toast(e.message)}};
    const ck=el('input');ck.type='checkbox';ck.checked=u.active;ck.disabled=self;ck.setAttribute('aria-label','تفعيل '+(u.email||u.full_name||''));
    ck.onchange=async()=>{try{await api('/rest/v1/profiles?id=eq.'+u.id,{method:'PATCH',headers:Hmin,body:{active:ck.checked}});u.active=ck.checked;toast(ck.checked?'تم التفعيل':'تم الإيقاف')}catch(e){ck.checked=u.active;toast(e.message)}};
-   const a=el('td'),b2=el('td');a.append(sl);b2.append(ck);r.append(a,b2);b.append(r)});
-  t.append(b);w.append(t);box.append(w)}).catch(e=>{box.textContent='تعذر تحميل المستخدمين: '+e.message});permMatrix(v)}
+   const rs=el('button','btn sm','إعادة تعيين كلمة المرور');rs.type='button';rs.disabled=!u.email;
+   rs.onclick=async()=>{rs.disabled=true;try{await http('/auth/v1/recover',{method:'POST',auth:false,body:{email:u.email}});toast('أُرسل رابط تعيين كلمة المرور إلى '+u.email)}catch(e){toast(AMSG(e))}rs.disabled=false};
+   const a=el('td'),b2=el('td'),c=el('td');a.append(sl);b2.append(ck);c.append(rs);r.append(a,b2,c);b.append(r)});
+  t.append(b);w.append(t);box.append(w)}).catch(e=>{box.textContent='تعذر تحميل المستخدمين: '+e.message})};
+ load();permMatrix(v)}
 
 /* ---- سجل التعديلات من قاعدة البيانات ---- */
 function tabById(id){for(const[t]of allTables())if(t._id===id)return t;return null}
