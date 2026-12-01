@@ -606,16 +606,12 @@ function usersView(v){
  const say=(t,bad)=>{msg.textContent=t;msg.classList.remove('hide');msg.classList.toggle('warn',!!bad)};
  fm.onsubmit=async ev=>{ev.preventDefault();go.disabled=true;msg.classList.add('hide');
   try{const email=em.value.trim().toLowerCase(),name=nm.value.trim();
-   const j=await http('/auth/v1/signup',{method:'POST',auth:false,body:{email,password:pw.value,data:{full_name:name}}});
-   const u=j&&(j.user||j);if(!u||!u.id)throw new Error('لم يتم إنشاء الحساب');
-   if(Array.isArray(u.identities)&&!u.identities.length)throw new Error('هذا الإيميل مسجّل بالفعل');
-   let row=null;for(let i=0;i<6&&!row;i++){const r=await api('/rest/v1/profiles?select=id&id=eq.'+u.id);row=r[0];if(!row)await new Promise(z=>setTimeout(z,500))}
-   if(!row)throw new Error('تم إنشاء الحساب لكن لم يظهر ملفه بعد. حدّث الصفحة ثم اضبط دوره من الجدول.');
-   await api('/rest/v1/profiles?id=eq.'+u.id,{method:'PATCH',headers:Hmin,body:{role:rl.value,active:ac.checked,full_name:name}});
-   const needs=!u.email_confirmed_at&&!u.confirmed_at;
-   say('تمت إضافة '+email+' بدور «'+ROLES[rl.value]+'»'+(needs?'. قد تصله رسالة تأكيد على الإيميل ويجب أن يفعّلها قبل أول دخول (حسب إعدادات Supabase).':'. يمكنه الدخول بكلمة المرور المؤقتة.'));
+   go.textContent='جارٍ الإضافة…';
+   const j=await api('/functions/v1/admin-create-user',{method:'POST',body:{email,password:pw.value,full_name:name,role:rl.value,active:ac.checked}});
+   if(!j||!j.id)throw new Error('لم يتم إنشاء الحساب');
+   say('تمت إضافة '+email+' بدور «'+ROLES[rl.value]+'». يمكنه الدخول فورًا بكلمة المرور المؤقتة.');
    fm.reset();rl.value='viewer';ac.checked=true;toast('تمت إضافة المستخدم');load()
-  }catch(e){say(AMSG(e),true)}go.disabled=false};
+  }catch(e){say(AMSG(e),true)}go.disabled=false;go.textContent='إضافة'};
  v.append(add,box);
  load=()=>{box.textContent='';box.append(el('p','empty','جارٍ التحميل…'));
  api('/rest/v1/profiles?select=id,full_name,email,role,active,created_at&order=created_at').then(L=>{box.textContent='';
