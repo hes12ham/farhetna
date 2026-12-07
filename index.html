@@ -258,6 +258,7 @@ p.empty:only-child::after{content:"";display:block;width:140px;height:8px;margin
 .card form.g input,.card form.g select{width:100%;padding:9px 10px;border:1px solid var(--ln);border-radius:10px;font:inherit}
 .btn.sm{padding:5px 10px;font-size:12px}
 td input:not([type=checkbox]){width:100%;min-width:120px;padding:6px 8px;border:1px solid var(--ln);border-radius:8px;font:inherit}
+.mf{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;align-items:end}.mfi{display:flex;flex-direction:column;gap:4px;font-size:13px}.mfi.w2{grid-column:span 2}.mfi input,.mfi select,.mfi textarea{padding:8px;border:1px solid #cfd6e4;border-radius:8px;font:inherit}.mfb{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.mf>.mfb{grid-column:1/-1}.mf>.warn{grid-column:1/-1}.msearch{flex:1;min-width:220px;padding:9px;border:1px solid #cfd6e4;border-radius:8px;font:inherit}.mcard{margin:10px 0}.rxb{border-top:1px dashed #cfd6e4;margin-top:8px;padding-top:8px}.rxh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.chip.st-ok{background:#dcfce7;color:#166534}.chip.st-short{background:#fef9c3;color:#854d0e}.chip.st-none{background:#fee2e2;color:#991b1b}.chip.st-done{background:#e5e7eb;color:#374151}.chip.rx-locked{background:#fee2e2;color:#991b1b}.chip.rx-dispensed{background:#dcfce7;color:#166534}.chip.rx-partial{background:#fef9c3;color:#854d0e}.btn.arm{background:#b45309}
 
 .pbar{display:flex;gap:10px;align-items:center;margin:6px 0}.nop{width:34px;text-align:center}.nop input{width:18px;height:18px}#pv{display:none}.pbox:empty{display:none}.pbox .grid{margin-bottom:6px}.pbox h3,.view h3{margin:14px 0 6px;font-size:16px}
 @media print{body.pp #app,body.pp .sb,body.pp .toast{display:none!important}body.pp #pv{display:block!important;padding:12px}.nop,.pbar{display:none!important}.tabs,.sb,.toast,.back,.acts,.plus,.addt,button.x,.top .pic{display:none!important}body{background:#fff}.card{box-shadow:none;border:1px solid #ccc}}
@@ -293,6 +294,8 @@ const SECS=[
  ['rep','📚','التقارير','تقارير مالية وتبرعات ومنح ومخازن شهرية وسنوية',1,[],'c3'],
  ['hr','👥','شؤون العاملين (HR)','قاعدة بيانات الموظفين',1,[],'c1'],
  ['ben','🧑‍🤝‍🧑','قاعدة بيانات المستفيدين','سجلات الحالات',1,[],'c2'],
+ ['med','🩺','الحالات والكشوفات','بحث الحالات، الكشوفات، الوصفات',1,[],'c2'],
+ ['pharm','💊','الصيدلية والصرف','الصرف، الأدوية، الرصيد، التقارير',1,[],'c3'],
  ['inv','📦','المخزون والمشتريات','الأصناف والمشتريات وأذون الصرف والعهد والجرد',1,[],'c3'],
  ['tasks','✅','المهام والتكليفات','المسؤول والأولوية والحالة',1,[],'c1'],
  ['risk','⚠️','المخاطر والتحديات','تسجيل ومعالجة المشكلات',1,[],'c2'],
@@ -339,14 +342,14 @@ function ex(id){st.extra=st.extra||{};if(!st.extra[id])st.extra[id]=clone(TPL[id
 
 /* ===== 2.5) الاتصال بقاعدة البيانات (Supabase) ===== */
 const SBU='https://umapxdoylhffqgdwyrsj.supabase.co',SBK='sb_publishable_H-xKzAL3Egcs0g1_ABIuuw_q05NMS-c',SSK='farhetna-sb-session-v1';
-const ROLES={super_admin:'مدير النظام',dept_manager:'مدير إدارة',activity_manager:'مسؤول نشاط',accountant:'محاسب',hr:'موارد بشرية',viewer:'مشاهد'};
+const ROLES={super_admin:'مدير النظام',dept_manager:'مدير إدارة',activity_manager:'مسؤول نشاط',accountant:'محاسب',hr:'موارد بشرية',viewer:'مشاهد',pharmacist:'صيدلي',data_entry:'مدخل بيانات'};
 const EXTRA_IDS=['tasks','risk','inv','vol','arch','dec','ben'];
 let conflictN=0,pollT=null,sess=null,me=null,perms={},shadow={acts:{},tables:{},rows:{}},dirty=false,busy=false,saveT=null,retryT=null,refreshing=null;
 const isAdmin=()=>!!me&&me.role==='super_admin';
 const can=(sec,act)=>isAdmin()||!!(perms[sec]&&perms[sec][act]);
 const rid=()=>crypto.randomUUID();
 const secOfPage=k=>k==='schedule'?'sched':k==='db_hr'?'hr':'acts';
-const secOfSection=id=>({sched:'sched',hr:'hr',budget:'acts',ben:'ben',acts:'acts',monthly:'acts',rev:'fin',exp:'fin',rep:'fin',grants:'grants'})[id]||(EXTRA_IDS.includes(id)?id:null);
+const secOfSection=id=>({sched:'sched',hr:'hr',budget:'acts',ben:'ben',acts:'acts',monthly:'acts',rev:'fin',exp:'fin',rep:'fin',grants:'grants',med:'med',pharm:'pharm'})[id]||(EXTRA_IDS.includes(id)?id:null);
 
 function emptyState(){const b=clone(CFG);Object.values(b.pages).forEach(p=>{(p.tables||[]).forEach(t=>t.rows=[]);if(p.table)p.table.rows=[]});return{pages:b.pages,order:b.order,extra:{},log:[],mig:4}}
 
@@ -667,8 +670,8 @@ function addTabs(){if(!me)return;const h=location.hash.slice(1),cur=h.startsWith
  app.prepend(n);const on=n.querySelector('.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'center'})}
 
 /* ---- مصفوفة الصلاحيات (لمدير النظام) ---- */
-const PSEC=[['acts','الأنشطة والمشروعات (وتشمل الميزانية والمستفيدين)'],['sched','الخطة الزمنية'],['hr','شؤون العاملين'],['inv','المخزون والمشتريات'],['tasks','المهام'],['risk','المخاطر'],['vol','المتطوعون والشركاء'],['arch','الأرشيف'],['dec','القرارات']];
-const PACT=[['view','can_view','عرض'],['add','can_add','إضافة'],['edit','can_edit','تعديل'],['delete','can_delete','حذف']];
+const PSEC=[['acts','الأنشطة والمشروعات (وتشمل الميزانية والمستفيدين)'],['sched','الخطة الزمنية'],['hr','شؤون العاملين'],['inv','المخزون والمشتريات'],['tasks','المهام'],['risk','المخاطر'],['vol','المتطوعون والشركاء'],['arch','الأرشيف'],['dec','القرارات'],['med','الحالات والكشوفات الطبية'],['pharm','الصيدلية والصرف']];
+const PACT=[['view','can_view','عرض'],['add','can_add','إضافة'],['edit','can_edit','تعديل'],['delete','can_delete','حذف'],['approve','can_approve','اعتماد']];
 function permMatrix(v){
  v.append(el('h2','','صلاحيات الأدوار على الأقسام'));
  v.append(el('p','note','اختر الدور ثم حدّد ما يسمح به لكل قسم. مدير النظام له كل الصلاحيات دائمًا ولا يظهر هنا. التغيير يسري على المستخدمين عند فتحهم الصفحة من جديد؛ والحماية الفعلية في قاعدة البيانات.'));
@@ -942,7 +945,212 @@ function home(){app.textContent='';app.append(header());
 function plainTable(cols,rows){const w=el('div','wrap'),t=el('table'),hd=el('thead'),tr=el('tr');cols.forEach(c=>tr.append(el('th','',c)));hd.append(tr);t.append(hd);const b=el('tbody');
  rows.forEach(r=>{const x=el('tr');r.forEach(v=>x.append(el('td',typeof v==='number'?'num':'',typeof v==='number'?fmt(v):(v===''||v==null?'—':v))));b.append(x)});t.append(b);w.append(t);return w}
 function chip(v,ok,t){const c=el('div','chips');c.append(el('span','chip '+(ok?'ok':'dev'),t));v.append(c)}
-function viewSec(id){const s=SECS.find(x=>x[0]===id);if(!s)return null;if(id==='users'&&!isAdmin()){const d=el('section','view');d.append(el('div','warn','هذا القسم لمدير النظام فقط.'));return d}const dn=denied(secOfSection(id));if(dn)return dn;const v=el('section','view');
+/* ================= الحالات والجزء الطبي والصيدلية ================= */
+const MQ=p=>api('/rest/v1/'+p);
+const MPOST=(t,b,sel)=>api('/rest/v1/'+t+(sel?'?select='+sel:''),{method:'POST',headers:{Prefer:'return=representation'},body:b});
+const MPATCH=(t,f,b)=>api('/rest/v1/'+t+'?'+f,{method:'PATCH',headers:Hmin,body:b});
+const MDEL=(t,f)=>api('/rest/v1/'+t+'?'+f,{method:'DELETE',headers:Hmin});
+const MRPC=(f,b)=>api('/rest/v1/rpc/'+f,{method:'POST',body:b||{}});
+const qn=n=>(+n||0).toLocaleString('en-US',{maximumFractionDigits:2});
+const RXS={issued:'صادرة',partial:'صرف جزئي',dispensed:'مصروفة',locked:'مقفولة'};
+const AVS={ok:'متوفر',short:'الكمية المتاحة أقل من المطلوب',none:'غير متوفر',done:'مكتمل'};
+const DLS={full:'صُرف كاملًا',partial:'صُرف جزئيًا',unavailable:'غير متوفر'};
+let MLK=null;
+async function mlLoad(){if(MLK)return MLK;const L=await MQ('med_lookups?select=kind,code,label_ar&active=eq.true&order=sort');MLK={};L.forEach(x=>(MLK[x.kind]=MLK[x.kind]||[]).push([x.code,x.label_ar]));return MLK}
+const mlab=(k,c)=>{const x=((MLK||{})[k]||[]).find(y=>y[0]===c);return x?x[1]:(c||'—')};
+const mopt=k=>(MLK&&MLK[k])||[];
+function mchip(t,cls){return el('span','chip '+(cls||''),t)}
+function mtable(heads,rows,empty){if(!rows.length)return el('p','empty',empty||'لا توجد بيانات');const w=el('div','wrap'),t=el('table'),hd=el('thead'),tr=el('tr');heads.forEach(h=>tr.append(el('th','',h)));hd.append(tr);t.append(hd);const b=el('tbody');
+ rows.forEach(r=>{const tr2=el('tr');r.forEach(c=>{const td=el('td');if(c&&c.nodeType)td.append(c);else td.textContent=c==null||c===''?'—':c;tr2.append(td)});b.append(tr2)});t.append(b);w.append(t);return w}
+function mbtn(t,fn,cls){const b=el('button','btn '+(cls||'sm'),t);b.type='button';b.onclick=fn;return b}
+function mform(fields,vals,okLabel,onSave,onCancel){const f=el('form','mf'),inp={};
+ fields.forEach(d=>{const w=el('label','mfi'+(d.w?' '+d.w:''));w.append(el('span','',d.l+(d.req?' *':'')));let i;
+  if(d.opts){i=el('select');const o0=el('option','',d.ph||'— اختر —');o0.value='';i.append(o0);d.opts.forEach(([v,t])=>{const o=el('option','',t);o.value=v;i.append(o)})}
+  else if(d.type==='area'){i=el('textarea');i.rows=2}
+  else if(d.type==='check'){i=el('input');i.type='checkbox'}
+  else{i=el('input');i.type=d.type||'text';if(d.step)i.step=d.step;if(d.min!==undefined)i.min=d.min}
+  if(d.dir)i.dir=d.dir;if(d.req&&d.type!=='check')i.required=true;if(d.ml)i.maxLength=d.ml;if(d.ph&&!d.opts)i.placeholder=d.ph;i.setAttribute('aria-label',d.l);
+  const v=vals&&vals[d.k];if(v!=null){if(d.type==='check')i.checked=!!v;else i.value=v}
+  inp[d.k]=i;w.append(i);f.append(w)});
+ const bar=el('div','mfb'),sb=el('button','btn',okLabel||'حفظ');sb.type='submit';bar.append(sb);
+ if(onCancel){const c=el('button','btn alt','إلغاء');c.type='button';c.onclick=onCancel;bar.append(c)}
+ const er=el('p','warn hide');er.setAttribute('role','alert');f.append(bar,er);
+ f.get=()=>{const o={};fields.forEach(d=>{const i=inp[d.k];if(d.type==='check'){o[d.k]=i.checked;return}const v=i.value.trim();o[d.k]=v===''?null:(d.type==='number'?+v:v)});return o};
+ f.inp=inp;f.onsubmit=async e=>{e.preventDefault();sb.disabled=true;er.classList.add('hide');try{await onSave(f.get(),f)}catch(x){er.textContent=AMSG?AMSG(x):x.message;er.classList.remove('hide')}sb.disabled=false};return f}
+function mcard(title,body){const c=el('div','card mcard');if(title)c.append(el('h3','',title));c.append(body);return c}
+function mtabs(list,cur,on){const bar=el('div','tabs sub');list.forEach(([k,l])=>{const b=el('button','tab'+(k===cur?' on':''),l);b.type='button';b.onclick=()=>on(k);bar.append(b)});return bar}
+async function mlist(f,box){box.textContent='';box.append(el('p','empty','جارٍ التحميل…'));try{await f(box)}catch(e){box.textContent='';box.append(el('div','warn',e.message))}}
+
+/* ---------------- تقارير ---------------- */
+async function medReport(host){
+ const y=new Date().getFullYear(),bar=el('div','mfb');const f1=el('input'),f2=el('input');f1.type=f2.type='date';f1.value=y+'-01-01';f2.value=new Date().toISOString().slice(0,10);f1.setAttribute('aria-label','من تاريخ');f2.setAttribute('aria-label','إلى تاريخ');
+ const out=el('div');const run=()=>mlist(async b=>{const r=await MRPC('fn_medical_report',{p_from:f1.value||null,p_to:f2.value||null});b.textContent='';
+  const k=(l,v)=>{const d=el('div');d.append(el('b','',v),el('span','',l));return d},g=el('div','g');
+  g.append(k('الكشوفات',qn(r.exams.total)),k('مرضى مختلفون',qn(r.exams.patients)),k('كشوفات خرج منها وصفة',qn(r.exams.with_rx)),k('حالات دخلت',qn(r.cases.opened)),k('حالات أُغلقت',qn(r.cases.closed)),k('أسر',qn(r.cases.families)),
+   k('عمليات الصرف',qn(r.dispensing.dispenses)),k('حالات صُرف لها',qn(r.dispensing.cases)),k('قيمة الأدوية المصروفة (بسعر البيع) ج',qn(r.dispensing.total_value)),k('تكلفتها ج',qn(r.dispensing.total_cost)));
+  b.append(g,el('h3','','الكشوفات لكل تخصص'),mtable(['التخصص','الكشوفات','المرضى'],(r.by_specialty||[]).map(x=>[x.specialty,qn(x.exams),qn(x.patients)])),
+   el('h3','','أعلى 10 أدوية بالقيمة'),mtable(['الدواء','الكمية','القيمة ج'],(r.top_drugs||[]).map(x=>[x.drug,qn(x.qty),qn(x.value)])));
+  const m1=await MQ('v_report_cases_entered?select=*&order=month.desc&limit=12'),m2=await MQ('v_report_dispensing?select=*&order=month.desc&limit=12');
+  b.append(el('h3','','الحالات الداخلة شهريًا'),mtable(['الشهر','دخلت','أُغلقت','الأسر'],m1.map(x=>[x.month.slice(0,7),x.cases_opened,x.cases_closed,x.families])),
+   el('h3','','الصرف شهريًا'),mtable(['الشهر','عمليات','حالات','مرضى','بنود','الكمية','القيمة ج','التكلفة ج'],m2.map(x=>[x.month.slice(0,7),x.dispenses,x.cases,x.patients,x.items,qn(x.qty),qn(x.total_value),qn(x.total_cost)])));
+  b.append(el('p','note','قيمة الصرف تُحسب بسعر البيع المسجّل على الدواء وقت الصرف؛ ولو لم يُسجَّل سعر بيع يُستخدم سعر التكلفة. دواء بلا أي سعر قيمته صفر.'))},out);
+ const go=mbtn('عرض',run,'');bar.append(el('label','mfi').appendChild(el('span','','من')).parentNode,f1,el('label','mfi').appendChild(el('span','','إلى')).parentNode,f2,go);host.append(bar,out);run()}
+
+/* ---------------- قسم الحالات والكشوفات ---------------- */
+const MS={tab:'cases',q:'',caseId:null,caseTab:'exams',exId:null,rxId:null};
+function medView(s){const v=el('section','view');v.append(el('h1','',s[1]+' '+s[2]));CTXSEC='med';
+ const box=el('div');v.append(box);box.append(el('p','empty','جارٍ التحميل…'));mlLoad().catch(()=>{}).then(()=>medDraw(box));return v}
+function medDraw(box){box.textContent='';
+ if(MS.caseId){caseFile(box);return}
+ box.append(mtabs([['cases','الحالات'],['report','التقارير']],MS.tab,k=>{MS.tab=k;medDraw(box)}));
+ if(MS.tab==='report'){const h=el('div');box.append(h);medReport(h);return}
+ const bar=el('div','mfb'),qi=el('input');qi.type='search';qi.placeholder='ابحث بالاسم أو الرقم القومي (كامل أو جزء منه) أو كود الحالة';qi.setAttribute('aria-label','بحث في الحالات');qi.value=MS.q;qi.className='msearch';
+ const res=el('div'),go=mbtn('بحث',()=>doS(),'');bar.append(qi,go);if(can('med','add'))bar.append(mbtn('➕ حالة جديدة',()=>newCase(box),'alt'));
+ let tm;qi.oninput=()=>{clearTimeout(tm);tm=setTimeout(doS,350)};qi.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(tm);doS()}};
+ const form=el('div');box.append(bar,form,res);
+ function row(x){return [x.case_code,x.full_name,x.national_id_masked,x.phone,x.family_code,x.status==='closed'?'مغلقة':'مفتوحة',mbtn('فتح',()=>{MS.caseId=x.case_id;MS.caseTab='exams';MS.exId=null;medDraw(box)})]}
+ async function doS(){MS.q=qi.value.trim();await mlist(async b=>{let rows;if(MS.q){rows=await MRPC('fn_search_cases',{p_q:MS.q,p_limit:30})}else{const L=await MQ('v_case_file?select=case_id,case_code,full_name,national_id_masked,phone,family_code,status&order=opened_at.desc,case_code.desc&limit=30');rows=L}
+   b.textContent='';b.append(el('p','note',MS.q?('النتائج: '+rows.length):'آخر الحالات المسجلة'),mtable(['الكود','الاسم','الرقم القومي','الهاتف','الأسرة','الحالة',''],rows.map(row),'لا توجد نتائج مطابقة'))},res)}
+ doS()}
+function newCase(box){const mk=(k,l,o)=>Object.assign({k,l},o||{});
+ const gov=mopt('governorate'),needs=mopt('need_type').map(x=>[x[1],x[1]]);
+ const fields=[mk('full_name','الاسم بالكامل',{req:1,w:'w2'}),mk('national_id','الرقم القومي (14 رقم)',{dir:'ltr',ml:14}),mk('phone','الهاتف',{dir:'ltr'}),mk('gender','النوع',{opts:[['M','ذكر'],['F','أنثى']]}),mk('birth_date','تاريخ الميلاد',{type:'date'}),mk('governorate_code','المحافظة',{opts:gov}),
+  mk('need_type','نوع الاحتياج',{opts:needs}),mk('priority','الأولوية',{opts:[['1','عالية'],['2','متوسطة'],['3','منخفضة']]}),mk('new_family','إنشاء أسرة جديدة وربط الفرد كرب أسرة',{type:'check',w:'w2'}),mk('monthly_income','دخل الأسرة الشهري (ج)',{type:'number',min:0}),mk('housing','السكن'),mk('notes','ملاحظات',{type:'area',w:'w2'})];
+ const host=el('div');const f=mform(fields,{priority:'2',new_family:true},'حفظ الحالة',async d=>{
+  if(d.national_id&&!/^\d{14}$/.test(d.national_id))throw new Error('الرقم القومي يجب أن يكون 14 رقمًا');
+  if(d.national_id){const ex=await MRPC('fn_search_cases',{p_q:d.national_id,p_limit:5});if(ex.length){host.textContent='';const x=ex[0];host.append(el('div','warn','الرقم القومي مسجّل بالفعل: '+x.full_name+' ('+x.case_code+')'),mbtn('فتح الحالة الموجودة',()=>{MS.caseId=x.case_id;medDraw(box)}));throw new Error('لم يتم إنشاء حالة جديدة لتفادي التكرار')}}
+  const p=(await MPOST('persons',{full_name:d.full_name,national_id:d.national_id,phone:d.phone,gender:d.gender,birth_date:d.birth_date,governorate_code:d.governorate_code},'id'))[0];
+  let fid=null;if(d.new_family){fid=(await MPOST('families',{head_person_id:p.id,governorate_code:d.governorate_code,monthly_income:d.monthly_income,housing:d.housing},'id'))[0].id;await MPOST('family_members',{family_id:fid,person_id:p.id,relation_code:'R01',is_head:true},'id')}
+  const c=(await MPOST('cases',{person_id:p.id,family_id:fid,need_type:d.need_type,priority:+d.priority||2,notes:d.notes},'id,case_code'))[0];
+  toast('تم إنشاء الحالة '+c.case_code);MS.caseId=c.id;MS.caseTab='exams';medDraw(box)},()=>host.remove());
+ host.append(mcard('حالة جديدة',f));box.querySelector('.mfb').after(host);f.inp.full_name.focus()}
+
+async function caseFile(box){box.append(el('p','empty','جارٍ التحميل…'));
+ let c;try{c=(await MQ('v_case_file?case_id=eq.'+MS.caseId))[0]}catch(e){box.textContent='';box.append(el('div','warn',e.message));return}
+ box.textContent='';if(!c){box.append(el('div','warn','الحالة غير موجودة'),mbtn('رجوع',()=>{MS.caseId=null;medDraw(box)}));return}
+ const top=el('div','mfb');top.append(mbtn('→ رجوع للبحث',()=>{MS.caseId=null;medDraw(box)},'alt'));box.append(top);
+ const h=el('div','card mcard'),g=el('div','g');const k=(l,v)=>{const d=el('div');d.append(el('span','',l),el('b','',v==null||v===''?'—':v));return d};
+ const nidB=el('div');nidB.append(el('span','','الرقم القومي'));const nb=el('b','',c.national_id_masked||'—');nb.dir='ltr';nidB.append(nb);
+ if(c.national_id_masked&&can('med','approve')){const rv=mbtn('إظهار',async()=>{try{nb.textContent=await MRPC('fn_reveal_national_id',{p_person:c.person_id});rv.remove();setTimeout(()=>{nb.textContent=c.national_id_masked},15000)}catch(e){toast(e.message)}});nidB.append(rv)}
+ g.append(k('كود الحالة',c.case_code),k('الاسم',c.full_name),nidB,k('الهاتف',c.phone),k('المحافظة',mlab('governorate',c.governorate_code)),k('الأسرة',c.family_code),k('نوع الاحتياج',c.need_type),k('الأولوية',['','عالية','متوسطة','منخفضة'][c.priority]),k('الحالة',c.status==='closed'?'مغلقة':'مفتوحة'),k('تاريخ الفتح',c.opened_at),k('الكشوفات',c.exams_count),k('مرات الصرف',c.dispenses_count),k('إجمالي المساعدات ج',qn(c.benefits_total)));
+ h.append(el('h2','',c.full_name),g);box.append(h);
+ const tabsHost=el('div'),body=el('div');box.append(tabsHost,body);
+ const draw=()=>{tabsHost.textContent='';tabsHost.append(mtabs([['exams','الكشوفات والوصفات'],['ben','المساعدات'],['docs','المستندات'],['family','الأسرة'],['edit','تعديل البيانات']],MS.caseTab,k=>{MS.caseTab=k;MS.exId=null;draw()}));
+  body.textContent='';({exams:()=>caseExams(body,c),ben:()=>caseBen(body,c),docs:()=>caseDocs(body,c),family:()=>caseFamily(body,c,()=>medDraw(box)),edit:()=>caseEdit(body,c,()=>medDraw(box))})[MS.caseTab]()};draw()}
+
+function caseExams(host,c){
+ const top=el('div','mfb');const list=el('div'),form=el('div');
+ if(can('med','add'))top.append(mbtn('➕ كشف جديد',()=>{form.textContent='';const mk=(k,l,o)=>Object.assign({k,l},o||{});
+  const f=mform([mk('exam_date','تاريخ الكشف',{type:'date',req:1}),mk('doctor_name','الطبيب'),mk('specialty_code','التخصص',{opts:mopt('specialty')}),mk('convoy_no','رقم القافلة'),mk('complaint','الشكوى',{type:'area',w:'w2'}),mk('diagnosis','التشخيص',{type:'area',w:'w2'}),
+   mk('bp_systolic','الضغط (الانقباضي)',{type:'number',min:0}),mk('bp_diastolic','الضغط (الانبساطي)',{type:'number',min:0}),mk('pulse','النبض',{type:'number',min:0}),mk('temp_c','الحرارة',{type:'number',step:'0.1',min:0}),mk('weight_kg','الوزن (كجم)',{type:'number',step:'0.1',min:0}),mk('decision','القرار',{type:'area',w:'w2'})],
+   {exam_date:new Date().toISOString().slice(0,10)},'حفظ الكشف',async d=>{d.case_id=c.case_id;const e=(await MPOST('medical_exams',d,'id,exam_no'))[0];toast('تم حفظ الكشف '+e.exam_no);form.textContent='';MS.exId=e.id;load()},()=>form.textContent='');form.append(mcard('كشف جديد',f))}));
+ host.append(top,form,list);
+ async function load(){await mlist(async b=>{const E=await MQ('medical_exams?case_id=eq.'+c.case_id+'&order=exam_date.desc,created_at.desc'),R=await MQ('v_prescription_summary?case_id=eq.'+c.case_id+'&select=*&order=created_at.desc');b.textContent='';
+  if(!E.length){b.append(el('p','empty','لا توجد كشوفات بعد'));return}
+  E.forEach(e=>{const card=el('div','card mcard');const hd=el('h3','',e.exam_no+' — '+e.exam_date+(e.doctor_name?' — '+e.doctor_name:'')+(e.specialty_code?' ('+mlab('specialty',e.specialty_code)+')':''));card.append(hd);
+   const vit=[e.bp_systolic!=null?'الضغط '+e.bp_systolic+'/'+(e.bp_diastolic??'?'):'',e.pulse!=null?'النبض '+e.pulse:'',e.temp_c!=null?'الحرارة '+e.temp_c:'',e.weight_kg!=null?'الوزن '+e.weight_kg:''].filter(Boolean).join(' • ');
+   [['القافلة',e.convoy_no],['الشكوى',e.complaint],['التشخيص',e.diagnosis],['العلامات الحيوية',vit],['القرار',e.decision]].forEach(([l,v])=>{if(v){const p=el('p','note');p.append(el('b','',l+': '),document.createTextNode(v));card.append(p)}});
+   const rs=R.filter(r=>r.exam_id===e.id);rs.forEach(r=>card.append(rxBlock(r,() => load())));
+   if(can('med','add'))card.append(mbtn('➕ وصفة لهذا الكشف',async()=>{try{const r=(await MPOST('prescriptions',{exam_id:e.id},'id,rx_no'))[0];toast('تم إنشاء الوصفة '+r.rx_no);MS.rxId=r.id;load()}catch(x){toast(x.message)}}));
+   b.append(card)})},list)}
+ load()}
+
+function rxBlock(r,reload){const d=el('div','rxb');const hd=el('div','rxh');hd.append(el('b','','الوصفة '+r.rx_no),mchip(RXS[r.status]||r.status,'rx-'+r.status),el('span','note','مرات الصرف: '+r.dispense_count+' / '+r.max_dispenses));d.append(hd);
+ const body=el('div');d.append(body);
+ const open=MS.rxId===r.rx_id;
+ const tg=mbtn(open?'إخفاء الأصناف':'عرض الأصناف',()=>{MS.rxId=MS.rxId===r.rx_id?null:r.rx_id;reload()},'sm alt');hd.append(tg);
+ if(open)rxItems(body,r,reload);return d}
+async function rxItems(host,r,reload){await mlist(async b=>{const I=await MQ('prescription_items?rx_id=eq.'+r.rx_id+'&select=id,qty_requested,qty_dispensed,dose,frequency,duration_days,notes,drugs(name_ar,strength)&order=created_at'),locked=!!r.locked_at;b.textContent='';
+  b.append(mtable(['الدواء','الجرعة','التكرار','المدة (يوم)','المطلوب','المصروف',''],I.map(i=>[i.drugs.name_ar+(i.drugs.strength?' '+i.drugs.strength:''),i.dose,i.frequency,i.duration_days,qn(i.qty_requested),qn(i.qty_dispensed),
+   can('med','delete')&&!(+i.qty_dispensed>0)?mbtn('حذف',async()=>{try{await MDEL('prescription_items','id=eq.'+i.id);reload()}catch(e){toast(e.message)}},'sm alt'):''] ),'لا توجد أصناف بعد'));
+  if(!locked&&can('med','add')){const drugs=await MQ('drugs?select=id,name_ar,strength&active=eq.true&order=name_ar');const mk=(k,l,o)=>Object.assign({k,l},o||{});
+   const f=mform([mk('drug_id','الدواء',{req:1,opts:drugs.map(x=>[x.id,x.name_ar+(x.strength?' '+x.strength:'')])}),mk('qty_requested','الكمية المطلوبة',{type:'number',req:1,min:0.01,step:'0.01'}),mk('dose','الجرعة'),mk('frequency','التكرار'),mk('duration_days','المدة (يوم)',{type:'number',min:1})],{},'إضافة صنف',async d=>{d.rx_id=r.rx_id;await MPOST('prescription_items',d,'id');reload()});
+   b.append(mcard('إضافة صنف للوصفة',f));if(!drugs.length)b.append(el('p','note','لا توجد أدوية مسجلة؛ يضيفها مسؤول الصيدلية من قسم الصيدلية.'))}
+  if(locked)b.append(el('p','note','الوصفة مقفولة ولا تقبل تعديلًا. لو المريض يحتاج دواء إضافي اعمل وصفة جديدة.'))},host)}
+
+function caseBen(host,c){const list=el('div'),form=el('div');
+ if(can('med','add')){const mk=(k,l,o)=>Object.assign({k,l},o||{});const f=mform([mk('activity_label','النشاط / نوع المساعدة',{req:1}),mk('benefit_date','التاريخ',{type:'date',req:1}),mk('amount','القيمة (ج)',{type:'number',min:0,step:'0.01'}),mk('notes','ملاحظات')],{benefit_date:new Date().toISOString().slice(0,10)},'إضافة مساعدة',async d=>{d.case_id=c.case_id;await MPOST('case_activities',d,'id');toast('تمت الإضافة');load()});form.append(mcard('تسجيل مساعدة',f))}
+ host.append(form,list);const load=()=>mlist(async b=>{const L=await MQ('case_activities?case_id=eq.'+c.case_id+'&order=benefit_date.desc');b.textContent='';b.append(mtable(['التاريخ','النشاط','القيمة ج','ملاحظات'],L.map(x=>[x.benefit_date,x.activity_label,qn(x.amount),x.notes]),'لا توجد مساعدات مسجلة'))},list);load()}
+function caseDocs(host,c){const list=el('div'),form=el('div');
+ if(can('med','add')){const mk=(k,l,o)=>Object.assign({k,l},o||{});const f=mform([mk('doc_type','النوع',{opts:[['بطاقة','بطاقة'],['تقرير طبي','تقرير طبي'],['بحث اجتماعي','بحث اجتماعي'],['أخرى','أخرى']]}),mk('title','العنوان',{req:1}),mk('file_url','رابط الملف',{dir:'ltr',ph:'https://…'}),mk('notes','ملاحظات')],{},'إضافة مستند',async d=>{if(d.file_url&&!/^https?:\/\//i.test(d.file_url))throw new Error('الرابط يجب أن يبدأ بـ https://');d.case_id=c.case_id;await MPOST('case_documents',d,'id');toast('تمت الإضافة');load()});form.append(mcard('إضافة مستند',f))}
+ host.append(form,list);const load=()=>mlist(async b=>{const L=await MQ('case_documents?case_id=eq.'+c.case_id+'&order=created_at.desc');b.textContent='';
+  b.append(mtable(['النوع','العنوان','الرابط','ملاحظات'],L.map(x=>{let a='—';if(x.file_url&&/^https?:\/\//i.test(x.file_url)){a=el('a','',x.file_url);a.href=x.file_url;a.target='_blank';a.rel='noopener noreferrer';a.dir='ltr'}return [x.doc_type,x.title,a,x.notes]}),'لا توجد مستندات'))},list);load()}
+async function caseFamily(host,c,back){if(!c.family_id){host.append(el('p','empty','الحالة غير مرتبطة بأسرة.'));return}
+ await mlist(async b=>{const M=await MQ('family_members?family_id=eq.'+c.family_id+'&select=person_id,relation_code,is_head'),P=await MQ('v_patients?family_id=eq.'+c.family_id+'&select=id,person_code,full_name,national_id_masked,birth_date,gender,phone');b.textContent='';
+  b.append(el('p','note','كود الأسرة: '+(c.family_code||'')),mtable(['الكود','الاسم','القرابة','الرقم القومي','الميلاد','الهاتف'],P.map(p=>{const m=M.find(x=>x.person_id===p.id)||{};return [p.person_code,p.full_name,mlab('relation',m.relation_code)+(m.is_head?' (رب الأسرة)':''),p.national_id_masked,p.birth_date,p.phone]})));
+  if(can('med','add')){const mk=(k,l,o)=>Object.assign({k,l},o||{});
+   const f=mform([mk('full_name','اسم الفرد',{req:1,w:'w2'}),mk('relation_code','القرابة',{opts:mopt('relation'),req:1}),mk('national_id','الرقم القومي',{dir:'ltr',ml:14}),mk('birth_date','تاريخ الميلاد',{type:'date'}),mk('gender','النوع',{opts:[['M','ذكر'],['F','أنثى']]}),mk('phone','الهاتف',{dir:'ltr'})],{},'إضافة فردًا للأسرة',async d=>{
+    if(d.national_id&&!/^\d{14}$/.test(d.national_id))throw new Error('الرقم القومي يجب أن يكون 14 رقمًا');
+    const p=(await MPOST('persons',{full_name:d.full_name,national_id:d.national_id,birth_date:d.birth_date,gender:d.gender,phone:d.phone},'id'))[0];await MPOST('family_members',{family_id:c.family_id,person_id:p.id,relation_code:d.relation_code},'id');toast('تمت الإضافة');back()});
+   b.append(mcard('إضافة فرد للأسرة',f))}},host)}
+function caseEdit(host,c,back){if(!can('med','edit')){host.append(el('p','empty','ليس لديك صلاحية التعديل'));return}
+ const mk=(k,l,o)=>Object.assign({k,l},o||{});
+ const f=mform([mk('full_name','الاسم',{req:1,w:'w2'}),mk('national_id','الرقم القومي (اتركه فارغًا بدون تغيير)',{dir:'ltr',ml:14}),mk('phone','الهاتف',{dir:'ltr'}),mk('gender','النوع',{opts:[['M','ذكر'],['F','أنثى']]}),mk('birth_date','تاريخ الميلاد',{type:'date'}),mk('governorate_code','المحافظة',{opts:mopt('governorate')}),
+  mk('need_type','نوع الاحتياج',{opts:mopt('need_type').map(x=>[x[1],x[1]])}),mk('priority','الأولوية',{opts:[['1','عالية'],['2','متوسطة'],['3','منخفضة']]}),mk('status','الحالة',{opts:[['open','مفتوحة'],['closed','مغلقة']]}),mk('notes','ملاحظات',{type:'area',w:'w2'})],
+  {full_name:c.full_name,phone:c.phone,gender:c.gender,birth_date:c.birth_date,governorate_code:c.governorate_code,need_type:c.need_type,priority:String(c.priority),status:c.status,notes:c.notes},'حفظ التعديلات',async d=>{
+  if(d.national_id&&!/^\d{14}$/.test(d.national_id))throw new Error('الرقم القومي يجب أن يكون 14 رقمًا');
+  const p={full_name:d.full_name,phone:d.phone,gender:d.gender,birth_date:d.birth_date,governorate_code:d.governorate_code};if(d.national_id)p.national_id=d.national_id;
+  await MPATCH('persons','id=eq.'+c.person_id,p);
+  await MPATCH('cases','id=eq.'+c.case_id,{need_type:d.need_type,priority:+d.priority||2,status:d.status,notes:d.notes,closed_at:d.status==='closed'?(c.closed_at||new Date().toISOString().slice(0,10)):null});
+  toast('تم الحفظ');back()});
+ host.append(mcard('تعديل بيانات الحالة',f));
+ if(can('med','add'))host.append(mbtn('➕ فتح حالة جديدة لنفس الفرد',async()=>{try{const n=(await MPOST('cases',{person_id:c.person_id,family_id:c.family_id},'id,case_code'))[0];toast('تم فتح '+n.case_code);MS.caseId=n.id;back()}catch(e){toast(e.message)}},'alt'))}
+
+/* ---------------- قسم الصيدلية ---------------- */
+const PS={tab:'dispense',rxId:null,drugId:null,flt:'open',q:''};
+function pharmView(s){const v=el('section','view');v.append(el('h1','',s[1]+' '+s[2]));CTXSEC='pharm';
+ const box=el('div');v.append(box);box.append(el('p','empty','جارٍ التحميل…'));mlLoad2().then(()=>pharmDraw(box));return v}
+const mlLoad2=()=>mlLoad().catch(()=>{});
+function pharmDraw(box){box.textContent='';
+ box.append(mtabs([['dispense','الصرف'],['stock','الأدوية والرصيد'],['log','سجل الصرف'],['report','التقارير']],PS.tab,k=>{PS.tab=k;PS.rxId=null;PS.drugId=null;pharmDraw(box)}));
+ const b=el('div');box.append(b);({dispense:()=>PS.rxId?dispScreen(b,box):dispList(b,box),stock:()=>PS.drugId?drugScreen(b,box):stockList(b,box),log:()=>dispLog(b),report:()=>medReport(b)})[PS.tab]()}
+function dispList(host,box){const bar=el('div','mfb'),qi=el('input'),fs=el('select');qi.type='search';qi.className='msearch';qi.placeholder='رقم الوصفة أو كود الحالة أو اسم المريض';qi.setAttribute('aria-label','بحث في الوصفات');qi.value=PS.q;
+ [['open','وصفات متاحة للصرف'],['all','كل الوصفات']].forEach(([k,l])=>{const o=el('option','',l);o.value=k;fs.append(o)});fs.value=PS.flt;fs.setAttribute('aria-label','تصفية');
+ const res=el('div');bar.append(qi,fs,mbtn('بحث',()=>go(),''));host.append(bar,res);let tm;qi.oninput=()=>{clearTimeout(tm);tm=setTimeout(go,350)};fs.onchange=go;
+ async function go(){PS.q=qi.value.trim();PS.flt=fs.value;await mlist(async b=>{let f='v_prescription_summary?select=*&order=created_at.desc&limit=50';if(PS.flt==='open')f+='&status=in.(issued,partial)';
+   if(PS.q){const t=PS.q.replace(/[(),*%]/g,' ');f+='&or=(rx_no.ilike.*'+encodeURIComponent(t)+'*,case_code.ilike.*'+encodeURIComponent(t)+'*,full_name.ilike.*'+encodeURIComponent(t)+'*)'}
+   const L=await MQ(f);b.textContent='';b.append(mtable(['الوصفة','التاريخ','الحالة','المريض','الأصناف','مرات الصرف',''],L.map(r=>[r.rx_no,String(r.created_at).slice(0,10),mchip(RXS[r.status]||r.status,'rx-'+r.status),r.full_name+' ('+r.case_code+')',r.items_count,r.dispense_count+' / '+r.max_dispenses,mbtn('فتح',()=>{PS.rxId=r.rx_id;pharmDraw(box)})]),'لا توجد وصفات'))},res)}go()}
+async function dispScreen(host,box){host.append(el('p','empty','جارٍ التحميل…'));
+ let r,A,D;try{r=(await MQ('v_prescription_summary?rx_id=eq.'+PS.rxId))[0];A=await MRPC('fn_rx_availability',{p_rx:PS.rxId});D=await MQ('v_dispense_log?rx_id=eq.'+PS.rxId+'&order=dispensed_at')}catch(e){host.textContent='';host.append(el('div','warn',e.message));return}
+ host.textContent='';const re=()=>pharmDraw(box);
+ host.append(mbtn('→ رجوع للوصفات',()=>{PS.rxId=null;re()},'alt'));
+ const hd=el('div','card mcard');hd.append(el('h2','','الوصفة '+r.rx_no+' — '+r.full_name),el('p','note','الحالة: '+r.case_code+' • الكشف: '+r.exam_no+' ('+r.exam_date+')'+(r.doctor_name?' • '+r.doctor_name:'')));
+ const st=el('p','');st.append(mchip(RXS[r.status]||r.status,'rx-'+r.status),document.createTextNode(' مرات الصرف: '+r.dispense_count+' من '+r.max_dispenses));hd.append(st);host.append(hd);
+ host.append(mtable(['الدواء','المطلوب','صُرف','المتبقي','المتاح بالمخزن','حالة السطر'],A.map(a=>[a.drug_name,qn(a.qty_requested),qn(a.qty_dispensed),qn(a.qty_remaining),qn(a.available),mchip(AVS[a.status],'st-'+a.status)]),'لا توجد أصناف في الوصفة'));
+ const act=el('div','mfb'),msg=el('div');
+ if(r.locked_at)act.append(el('p','warn','الوصفة مقفولة ولا يمكن الصرف منها.'+(r.status==='locked'?' اطلب وصفة جديدة من الطبيب.':'')));
+ else if(can('pharm','add')){let armed=false;const b=mbtn('صرف الأسطر المتاحة في عملية واحدة',async()=>{if(!armed){armed=true;b.textContent='اضغط مرة أخرى للتأكيد';b.classList.add('arm');setTimeout(()=>{armed=false;b.textContent='صرف الأسطر المتاحة في عملية واحدة';b.classList.remove('arm')},4000);return}
+   b.disabled=true;try{const o=await MRPC('fn_dispense',{p_rx:PS.rxId});toast('تم الصرف '+o.dispense_no);PS.lastD=o;re()}catch(e){msg.textContent='';msg.append(el('div','warn',e.message));b.disabled=false;armed=false;b.textContent='صرف الأسطر المتاحة في عملية واحدة'}},'');act.append(b)}
+ host.append(act,msg);
+ if(PS.lastD&&PS.lastD.lines){const o=PS.lastD;PS.lastD=null;const c=el('div','card mcard');c.append(el('h3','','نتيجة آخر عملية: '+o.dispense_no+' — القيمة '+qn(o.total_value)+' ج'),mtable(['الدواء','المطلوب','المصروف','الحالة'],o.lines.map(l=>[l.drug,qn(l.requested),qn(l.dispensed),mchip(DLS[l.status],'st-'+(l.status==='full'?'ok':l.status==='partial'?'short':'none'))])));host.append(c)}
+ host.append(el('h3','','عمليات الصرف على هذه الوصفة'),mtable(['الرقم','التاريخ','الصيدلي','البنود','القيمة ج','الحالة',''],D.map(x=>[x.dispense_no,String(x.dispensed_at).slice(0,16).replace('T',' '),x.pharmacist_name,x.items_count,qn(x.total_value),x.status==='active'?'نشطة':'ملغاة'+(x.cancel_reason?' ('+x.cancel_reason+')':''),
+  x.status==='active'&&can('pharm','approve')?cancelBtn(x,re):'']),'لم يُصرف شيء بعد'))}
+function cancelBtn(x,re){const w=el('span');w.append(mbtn('إلغاء الصرف',()=>{w.textContent='';const i=el('input');i.placeholder='سبب الإلغاء';i.setAttribute('aria-label','سبب الإلغاء');const ok=mbtn('تأكيد الإلغاء',async()=>{try{await MRPC('fn_cancel_dispense',{p_dispense:x.dispense_id,p_reason:i.value});toast('تم إلغاء الصرف وإرجاع الكميات');re()}catch(e){toast(e.message)}},'sm alt');w.append(i,ok)},'sm alt'));return w}
+function dispLog(host){mlist(async b=>{const L=await MQ('v_dispense_log?select=*&order=dispensed_at.desc&limit=100');b.textContent='';b.append(mtable(['الرقم','التاريخ','الوصفة','المريض','الصيدلي','بنود','القيمة ج','الحالة'],L.map(x=>[x.dispense_no,String(x.dispensed_at).slice(0,16).replace('T',' '),x.rx_no,x.full_name+' ('+x.case_code+')',x.pharmacist_name,x.items_count,qn(x.total_value),x.status==='active'?'نشطة':'ملغاة']),'لا توجد عمليات صرف'))},host)}
+
+async function stockList(host,box){const bar=el('div','mfb'),form=el('div'),list=el('div');
+ if(can('pharm','edit'))bar.append(mbtn('➕ دواء جديد',()=>drugForm(form,null,()=>pharmDraw(box)),'alt'));host.append(bar,form,list);
+ mlist(async b=>{const L=await MQ('v_drug_stock?select=*&order=name_ar');b.textContent='';
+  b.append(mtable(['الدواء','الشكل','المتاح','منتهي','أقرب انتهاء','الحد الأدنى','سعر البيع','قيمة المخزون (تكلفة)',''],L.map(x=>[x.name_ar+(x.strength?' '+x.strength:''),mlab('drug_form',x.form_code),mchip(qn(x.available_qty)+(x.below_min?' ⚠':''),x.below_min?'st-short':'st-ok'),+x.expired_qty>0?qn(x.expired_qty):'—',x.nearest_expiry,qn(x.min_stock),x.sale_price==null?'—':qn(x.sale_price),qn(x.stock_value_cost),mbtn('فتح',()=>{PS.drugId=x.drug_id;pharmDraw(box)})]),'لا توجد أدوية مسجلة بعد'))},list)}
+async function drugForm(host,d,done){host.textContent='';const cats=await MQ('drug_categories?select=id,label_ar&order=sort').catch(()=>[]);const mk=(k,l,o)=>Object.assign({k,l},o||{});
+ const f=mform([mk('name_ar','اسم الدواء',{req:1}),mk('generic_name','المادة الفعالة'),mk('category_id','التصنيف',{opts:cats.map(x=>[x.id,x.label_ar])}),mk('form_code','الشكل',{opts:mopt('drug_form')}),mk('strength','التركيز (مثال 500 مجم)'),mk('unit_code','الوحدة',{opts:mopt('drug_unit')}),
+  mk('unit_price','سعر التكلفة الافتراضي (ج)',{type:'number',min:0,step:'0.01'}),mk('sale_price','سعر البيع (ج)',{type:'number',min:0,step:'0.01'}),mk('min_stock','حد إعادة الطلب',{type:'number',min:0,step:'0.01'}),mk('active','فعّال',{type:'check'})],
+  d?Object.assign({},d):{active:true,min_stock:0},d?'حفظ':'إضافة',async v=>{v.min_stock=v.min_stock||0;if(d)await MPATCH('drugs','id=eq.'+d.id,v);else await MPOST('drugs',v,'id');toast('تم الحفظ');host.textContent='';done()},()=>host.textContent='');
+ host.append(mcard(d?'تعديل الدواء':'دواء جديد',f))}
+async function drugScreen(host,box){host.append(el('p','empty','جارٍ التحميل…'));let d,B;
+ try{d=(await MQ('drugs?id=eq.'+PS.drugId+'&select=*'))[0];B=await MQ('drug_batches?drug_id=eq.'+PS.drugId+'&order=expiry_date')}catch(e){host.textContent='';host.append(el('div','warn',e.message));return}
+ host.textContent='';const re=()=>pharmDraw(box);host.append(mbtn('→ رجوع للأدوية',()=>{PS.drugId=null;re()},'alt'));
+ host.append(el('h2','',d.name_ar+(d.strength?' '+d.strength:'')),el('p','note',(d.generic_name||'')+' • التكلفة: '+(d.unit_price==null?'—':qn(d.unit_price))+' ج • البيع: '+(d.sale_price==null?'—':qn(d.sale_price))+' ج'));
+ const f1=el('div'),f2=el('div'),bar=el('div','mfb');
+ if(can('pharm','edit')){bar.append(mbtn('تعديل بيانات الدواء',()=>drugForm(f1,d,re),'alt'),mbtn('➕ استلام دفعة',()=>{f2.textContent='';const mk=(k,l,o)=>Object.assign({k,l},o||{});
+  const f=mform([mk('p_batch_no','رقم الدفعة'),mk('p_expiry','تاريخ الصلاحية',{type:'date',req:1}),mk('p_qty','الكمية',{type:'number',req:1,min:0.01,step:'0.01'}),mk('p_unit_cost','تكلفة الوحدة (ج)',{type:'number',min:0,step:'0.01'}),mk('p_source','المصدر',{opts:[['purchase','شراء'],['donation','تبرع'],['other','أخرى']]}),mk('p_note','ملاحظات')],{p_source:'purchase'},'استلام',async v=>{v.p_drug=d.id;if(!v.p_source)v.p_source='purchase';await MRPC('fn_receive_batch',v);toast('تم استلام الدفعة');re()},()=>f2.textContent='');f2.append(mcard('استلام دفعة جديدة',f))}))}
+ host.append(bar,f1,f2,el('h3','','الدفعات (الأقرب انتهاءً تُصرف أولًا)'));const today=new Date().toISOString().slice(0,10);
+ host.append(mtable(['رقم الدفعة','الصلاحية','استُلم','المتبقي','التكلفة','المصدر','الحالة',''],B.map(x=>{const exp=x.expiry_date<today;return [x.batch_no,x.expiry_date,qn(x.qty_received),qn(x.qty_remaining),x.unit_cost==null?'—':qn(x.unit_cost),{purchase:'شراء',donation:'تبرع',other:'أخرى'}[x.source],mchip(exp?'منتهية':'سارية',exp?'st-none':'st-ok'),
+  can('pharm','approve')?adjBtn(x,re):'']}),'لا توجد دفعات'))}
+function adjBtn(x,re){const w=el('span');w.append(mbtn('تسوية',()=>{w.textContent='';const q=el('input');q.type='number';q.step='0.01';q.placeholder='± كمية';q.setAttribute('aria-label','قيمة التسوية');const rs=el('select');[['adjust','تسوية جرد'],['damage','تالف']].forEach(([k,l])=>{const o=el('option','',l);o.value=k;rs.append(o)});const n=el('input');n.placeholder='السبب';n.setAttribute('aria-label','سبب التسوية');
+  const ok=mbtn('تأكيد',async()=>{try{let v=+q.value;if(rs.value==='damage'&&v>0)v=-v;await MRPC('fn_adjust_stock',{p_batch:x.id,p_delta:v,p_reason:rs.value,p_note:n.value});toast('تم تسجيل التسوية');re()}catch(e){toast(e.message)}},'sm alt');w.append(q,rs,n,ok)},'sm alt'));return w}
+
+function viewSec(id){const s=SECS.find(x=>x[0]===id);if(!s)return null;if(id==='med'||id==='pharm'){const dn=denied(id);if(dn)return dn;return id==='med'?medView(s):pharmView(s)}if(id==='users'&&!isAdmin()){const d=el('section','view');d.append(el('div','warn','هذا القسم لمدير النظام فقط.'));return d}const dn=denied(secOfSection(id));if(dn)return dn;const v=el('section','view');
  v.append(el('h1','',s[1]+' '+s[2]));chip(v,s[4],s[4]?'متاح للتعديل':'قيد التطوير');CTXSEC=secOfSection(id)||'acts';if(id==='grants')grantsBlock(v);monthlyBlock(v,id);
  if(id==='acts'){v.append(el('h2','','الأنشطة'),actsGrid(true))}
  else if(id==='sched'){const p=P('schedule'),t=p.table;calcs=[];const sc=t.cols.find(c=>c.k==='s');if(sc&&!sc.o)sc.o=SCH_ST.slice();const dc=t.cols.find(c=>c.k==='d');if(dc)dc.sd=1;
@@ -1400,7 +1608,7 @@ function benWarn(v,p){const t=p.tables.find(x=>x.id==='bens');if(!t)return;const
  if(d1.length)v.append(el('div','warn','رقم قومي مكرر لأكثر من مستفيد: '+d1.join('، ')));
  if(d2.length)v.append(el('div','warn','اسم + هاتف مكرر (قد يكون نفس الشخص): '+d2.map(k=>k.split('|')[0]).join('، ')))}
 
-const SECPORT={acts:'acts',sched:'plan',monthly:'plan',tasks:'plan',risk:'plan',dec:'plan',budget:'fin',rev:'fin',exp:'fin',kpi:'rep',rep:'rep',hr:'hr',ben:'ben',inv:'stock',vol:'vol',arch:'arch',grants:'grants',audit:'sys',users:'sys'};
+const SECPORT={acts:'acts',sched:'plan',monthly:'plan',tasks:'plan',risk:'plan',dec:'plan',budget:'fin',rev:'fin',exp:'fin',kpi:'rep',rep:'rep',hr:'hr',ben:'ben',med:'ben',pharm:'stock',inv:'stock',vol:'vol',arch:'arch',grants:'grants',audit:'sys',users:'sys'};
 const secVis=s=>!(s[0]==='users'&&!isAdmin())&&!(s[0]==='audit'&&false)&&(!secOfSection(s[0])||can(secOfSection(s[0]),'view'));
 const customOf=id=>st.order.filter(k=>k!=='db_hr'&&st.pages[k]&&st.pages[k].u&&st.pages[k].portal===id);
 const secsOf=id=>SECS.filter(s=>SECPORT[s[0]]===id&&secVis(s)),portN=id=>secsOf(id).length+customOf(id).length;
