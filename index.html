@@ -2125,7 +2125,7 @@ async function intakeView(host,box){if(!IK.d.exam_date)ikReset();
   const b=nav(p,'✓ حفظ الكل',async()=>{b.disabled=true;er.textContent='';try{
     const pl={...d,items:IK.items.map(x=>({drug_id:x.drug_id,qty:x.qty,dose:x.dose,frequency:x.freq?x.freq+' مرات يوميًا':'',duration_days:x.days}))};delete pl.person_label;
     if(d.person_id){['full_name','national_id','phone','gender','birth_date','governorate_code'].forEach(f=>delete pl[f])}
-    IK.res=await MRPC('fn_intake',pl);LS.set('ik:keep',{convoy_id:d.convoy_id,specialty_code:d.specialty_code,doctor_name:d.doctor_name});draw()}catch(e){er.append(el('div','warn',e.message));b.disabled=false}})}
+    IK.res=await MRPC('fn_intake',{p:pl});LS.set('ik:keep',{convoy_id:d.convoy_id,specialty_code:d.specialty_code,doctor_name:d.doctor_name});draw()}catch(e){er.append(el('div','warn',e.message));b.disabled=false}})}
  function doneCard(){const r=IK.res,c=el('div','card mcard donec');c.append(el('div','big-ok','✓'),el('h2','','تم الحفظ بنجاح'));
   const g=el('div','g');const k=(l,v)=>{const x=el('div');x.append(el('span','',l),el('b','',v||'—'));return x};
   g.append(k('الحالة',r.case_code+(r.reused_case?' (حالة مفتوحة موجودة)':' (حالة جديدة)')),k('الكشف',r.exam_no),k('الوصفة',r.rx_no?r.rx_no+' — '+r.items+' صنف':'بدون وصفة'));c.append(g);
