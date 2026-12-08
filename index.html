@@ -446,6 +446,56 @@ details.how{margin-top:12px;background:var(--bg);border-radius:14px;padding:10px
 @media (max-width:640px){.view .tabs{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}.view .tabs .tab{flex:none;scroll-snap-align:start}.view .wrap td{white-space:nowrap}}
 .mfb input:not([type=checkbox]){padding:8px 10px;border:1px solid #cfd6e4;border-radius:10px;font:inherit;background:#fff;min-height:40px}
 .mfb input:focus,.mfb select:focus{outline:none;border-color:var(--pu);box-shadow:0 0 0 3px var(--pul)}
+/* ===== واجهة 3: مرحلتان + ملف المريض ===== */
+.wrap.mt{border-radius:14px;box-shadow:none;border:1px solid var(--ln)}
+.wrap.mt table{border-collapse:separate;border-spacing:0;width:100%}
+.wrap.mt th{background:#f6f2fe!important;color:#4b3a80!important;font-weight:700;font-size:13.5px;padding:10px 12px;border-bottom:1px solid var(--ln);text-align:start;white-space:nowrap}
+.wrap.mt td{padding:10px 12px;border-bottom:1px solid #f1ecf8;font-size:14px;vertical-align:middle}
+.wrap.mt tbody tr:last-child td{border-bottom:0}.wrap.mt tbody tr:nth-child(even){background:#fcfbfe}.wrap.mt tbody tr:hover{background:#f7f3ff}
+.wrap.mt td input,.wrap.mt td select{padding:6px 8px;border:1px solid #d9d2ea;border-radius:8px;font:inherit;font-size:13.5px;background:#fff;min-height:34px}
+.mfi input,.mfi select,.mfi textarea{background:#fff;min-height:42px;border:1px solid #d9d2ea;border-radius:10px;padding:8px 10px;transition:border-color .2s,box-shadow .2s}
+.mfi textarea{min-height:64px}.mfi input:focus,.mfi select:focus,.mfi textarea:focus{outline:none;border-color:var(--pu);box-shadow:0 0 0 3px var(--pul)}
+.mfi>span{font-weight:700;color:#4a4257;font-size:13px}
+.mcard h4{margin:0 0 10px;font-size:15.5px;color:var(--pu)}
+/* صورة الهيدر */
+.hero2{min-height:170px;padding:0;align-items:stretch}.hero2 .h2t{padding:22px 24px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.h2pic{flex:0 0 44%;min-height:170px;background:50% 35%/cover no-repeat;-webkit-mask-image:linear-gradient(to right,#000 55%,transparent 100%);mask-image:linear-gradient(to right,#000 55%,transparent 100%);position:relative;z-index:1}
+.h2brand{display:flex;align-items:center;gap:10px;margin-bottom:4px}.h2brand img{width:46px;height:46px;object-fit:contain}
+@media (max-width:700px){.hero2{flex-direction:column-reverse}.h2pic{flex:none;min-height:120px;-webkit-mask-image:linear-gradient(to top,transparent 0,#000 45%);mask-image:linear-gradient(to top,transparent 0,#000 45%)}.hero2 .h2t{padding:4px 16px 16px}}
+/* تسجيل الزيارة */
+.steps.s2{grid-template-columns:repeat(2,1fr)}.steps.s2::before{inset-inline:25%}.steps.s2::after{inset-inline-start:25%;width:calc(50% * var(--p))}
+.spchips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0}
+.spc{min-height:40px;padding:6px 16px;border-radius:999px;border:1.5px solid #d9d2ea;background:#fff;font:inherit;font-size:14px;cursor:pointer;transition:all .18s var(--ease)}
+.spc:hover{border-color:var(--pu);color:var(--pu)}.spc[aria-pressed=true]{background:var(--pu);border-color:var(--pu);color:#fff;box-shadow:0 4px 12px rgba(132,86,246,.28)}
+.spc[aria-pressed=true]::before{content:"✓ "}.spc:active{transform:scale(.96)}
+.pcode{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin:6px auto 12px;padding:10px 26px;border:2px dashed var(--pu);border-radius:16px;background:var(--pul)}
+.pcode span{font-size:13px;color:var(--mu)}.pcode b{font-size:30px;letter-spacing:1px;color:var(--pu)}
+.psearch .msearch{width:100%}.pk-t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pk-c{font-size:12px;font-weight:700;color:var(--pu);background:var(--pul);border-radius:8px;padding:0 8px}
+/* ملف المريض */
+.phead2{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.pav{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--pu),var(--pk));color:#fff;font-size:26px;font-weight:800;flex:none}
+.pht{flex:1;min-width:200px}.pht h2{margin:0 0 4px;font-size:22px}.pmeta{display:flex;flex-wrap:wrap;gap:6px}.pmeta span{font-size:13px;background:var(--bg);border:1px solid var(--ln);border-radius:999px;padding:2px 10px;color:#4a4257}
+.pmeta span:first-child{background:var(--pul);color:var(--pu);font-weight:800;border-color:transparent}
+.pnid{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.pnid span{font-size:12px;color:var(--mu)}.pnid b{font-size:16px}
+.pfile{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+.folders{display:flex;flex-direction:row;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin;align-items:stretch}.folders .fl-h{align-self:center;flex:none}.fl-h{font-weight:800;color:var(--mu);font-size:13px;padding:0 4px}
+.folder{flex:none;width:260px;display:grid;grid-template-columns:32px minmax(0,1fr);gap:4px 10px;align-items:center;text-align:start;padding:10px 12px;border:1px solid var(--ln);border-radius:14px;background:#fff;font:inherit;cursor:pointer;transition:all .2s var(--ease)}
+.folder .f-ic{font-size:22px;grid-row:1/span 2}.folder .f-t{min-width:0;display:flex;flex-direction:column}.folder .f-t b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.folder .f-t span{font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.folder .chip{grid-column:2;justify-self:start;font-size:11.5px}
+.folder:hover{border-color:rgba(132,86,246,.45);transform:translateX(-2px)}.folder.on{border-color:var(--pu);background:var(--pul);box-shadow:0 4px 14px rgba(132,86,246,.16)}
+.vdet{min-width:0;animation:fadeUp .3s var(--ease) both}.vh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}.vh h3{margin:0}
+.vdet>h4{margin:16px 0 6px;color:var(--pu)}
+
+.dxi{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.rxadd.rx7{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.rxadd.rx7 .mfi:first-child{grid-column:span 2}.rxadd.rx7>.btn{align-self:end}
+@media (max-width:560px){.rxadd.rx7 .mfi:first-child{grid-column:1/-1}}
+.savebar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 4px}
+.btn.pulse{animation:pulse 1.6s infinite}@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(132,86,246,.45)}50%{box-shadow:0 0 0 8px rgba(132,86,246,0)}}
+.dim{opacity:.55;transition:opacity .2s}
+.cvhead h2{margin-top:0}
+#pv.pcard{max-width:420px;margin:20px auto;border:2px dashed #999;border-radius:16px;padding:18px;text-align:center}#pv.pcard p{text-align:start;margin:6px 0;font-size:16px}
+
+.folder:hover{transform:translateY(-2px)}
+@media (max-width:640px){.mcard .g{grid-template-columns:1fr 1fr!important;gap:8px}.mcard .g>div{padding:8px 10px}.mcard .g b{font-size:14px}}
 
 .pbar{display:flex;gap:10px;align-items:center;margin:6px 0}.nop{width:34px;text-align:center}.nop input{width:18px;height:18px}#pv{display:none}.pbox:empty{display:none}.pbox .grid{margin-bottom:6px}.pbox h3,.view h3{margin:14px 0 6px;font-size:16px}
 @media print{body.pp #app,body.pp .sb,body.pp .toast{display:none!important}body.pp #pv{display:block!important;padding:12px}.nop,.pbar{display:none!important}.tabs,.sb,.toast,.back,.acts,.plus,.addt,button.x,.top .pic{display:none!important}body{background:#fff}.card{box-shadow:none;border:1px solid #ccc}}
@@ -1238,7 +1288,7 @@ function caseExams(host,c){
    const vit=[e.bp_systolic!=null?'الضغط '+e.bp_systolic+'/'+(e.bp_diastolic??'?'):'',e.pulse!=null?'النبض '+e.pulse:'',e.temp_c!=null?'الحرارة '+e.temp_c:'',e.weight_kg!=null?'الوزن '+e.weight_kg:''].filter(Boolean).join(' • ');
    [['القافلة',e.convoy_no],['الشكوى',e.complaint],['التشخيص',e.diagnosis],['العلامات الحيوية',vit],['القرار',e.decision]].forEach(([l,v])=>{if(v){const p=el('p','note');p.append(el('b','',l+': '),document.createTextNode(v));card.append(p)}});
    const rs=R.filter(r=>r.exam_id===e.id);rs.forEach(r=>card.append(rxBlock(r,() => load())));
-   if(can('med','add'))card.append(mbtn('➕ وصفة لهذا الكشف',async()=>{try{const r=(await MPOST('prescriptions',{exam_id:e.id},'id,rx_no'))[0];toast('تم إنشاء الوصفة '+r.rx_no);MS.rxId=r.id;load()}catch(x){toast(x.message)}}));
+   if(can('pharm','add'))card.append(mbtn('➕ وصفة لهذا الكشف',async()=>{try{const r=(await MPOST('prescriptions',{exam_id:e.id},'id,rx_no'))[0];toast('تم إنشاء الوصفة '+r.rx_no);MS.rxId=r.id;load()}catch(x){toast(x.message)}}));
    b.append(card)})},list)}
  load()}
 
@@ -1250,7 +1300,7 @@ function rxBlock(r,reload){const d=el('div','rxb');const hd=el('div','rxh');hd.a
 async function rxItems(host,r,reload){await mlist(async b=>{const I=await MQ('prescription_items?rx_id=eq.'+r.rx_id+'&select=id,qty_requested,qty_dispensed,dose,frequency,duration_days,notes,drugs(name_ar,strength)&order=created_at'),locked=!!r.locked_at;b.textContent='';
   b.append(mtable(['الدواء','الجرعة','التكرار','المدة (يوم)','المطلوب','المصروف',''],I.map(i=>[i.drugs.name_ar+(i.drugs.strength?' '+i.drugs.strength:''),i.dose,i.frequency,i.duration_days,qn(i.qty_requested),qn(i.qty_dispensed),
    can('med','delete')&&!(+i.qty_dispensed>0)?mbtn('حذف',async()=>{try{await MDEL('prescription_items','id=eq.'+i.id);reload()}catch(e){toast(e.message)}},'sm alt'):''] ),'لا توجد أصناف بعد'));
-  if(!locked&&can('med','add')){const drugs=await MQ('drugs?select=id,name_ar,strength&active=eq.true&order=name_ar');const mk=(k,l,o)=>Object.assign({k,l},o||{});
+  if(!locked&&can('pharm','add')){const drugs=await MQ('drugs?select=id,name_ar,strength&active=eq.true&order=name_ar');const mk=(k,l,o)=>Object.assign({k,l},o||{});
    const f=mform([mk('drug_id','الدواء',{req:1,opts:drugs.map(x=>[x.id,x.name_ar+(x.strength?' '+x.strength:'')])}),mk('qty_requested','الكمية المطلوبة',{type:'number',req:1,min:0.01,step:'0.01'}),mk('dose','الجرعة'),mk('frequency','التكرار'),mk('duration_days','المدة (يوم)',{type:'number',min:1})],{},'إضافة صنف',async d=>{d.rx_id=r.rx_id;await MPOST('prescription_items',d,'id');reload()});
    b.append(mcard('إضافة صنف للوصفة',f));if(!drugs.length)b.append(el('p','note','لا توجد أدوية مسجلة؛ يضيفها مسؤول الصيدلية من قسم الصيدلية.'))}
   if(locked)b.append(el('p','note','الوصفة مقفولة ولا تقبل تعديلًا. لو المريض يحتاج دواء إضافي اعمل وصفة جديدة.'))},host)}
@@ -1991,12 +2041,14 @@ function secHead(t,s){const h=el('div','hsec');h.append(el('h2','',t));if(s)h.ap
 function home(){app.textContent='';
  const now=new Date(),nm=(me.full_name||'').trim().split(/\s+/)[0]||'';
  const hero=el('section','hero2'),ht=el('div','h2t');ht.append(el('span','hk',now.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})),el('h1','','أهلًا'+(nm?' '+nm:'')+' 👋'),el('p','','لوحة متابعة فرحتنا: أهم الأرقام والتنبيهات في مكان واحد.'));
- const lg=el('img','h2l');lg.src=LOGO;lg.alt='شعار فرحتنا';hero.append(ht,lg);app.append(hero);
+ const br=el('div','h2brand'),lg=el('img','');lg.src=LOGO;lg.alt='شعار فرحتنا';br.append(lg,el('span','hk',ht.firstChild.textContent));ht.firstChild.replaceWith(br);
+ const pic=el('div','h2pic');pic.setAttribute('role','img');pic.setAttribute('aria-label','صورة من أنشطة فرحتنا');const bg=heroBg();if(bg&&bg!=='none')pic.style.backgroundImage=bg;hero.append(ht,pic);app.append(hero);
  const qa=el('div','qa');const q=(ic,l,h,fn)=>{const a=el('a','qa-i');a.href=h;a.append(el('span','qa-ic',ic),el('span','',l));if(fn)a.onclick=fn;qa.append(a)};
- if(can('med','add'))q('🩺','تسجيل مريض وكشف','#s-med',()=>{MS.tab='intake';MS.caseId=null});
- if(can('pharm','view'))q('💊','صرف وصفة','#s-pharm',()=>{PS.tab='dispense';PS.rxId=null});
- if(can('med','add'))q('🚑','القوافل','#s-med',()=>{MS.tab='convoys';MS.caseId=null;MS.convoyId=null});
- if(can('pharm','view'))q('🛒','خطة شراء الأدوية','#s-pharm',()=>{PS.tab='reorder';PS.rxId=null});
+ if(can('med','add'))q('🩺','تسجيل زيارة مريض','#s-med',()=>{MS.tab='reg';MS.caseId=null});
+ if(can('pharm','add'))q('💊','المرضى والوصفات','#s-pharm',()=>{PS.tab='patients';PS.rxId=null;PS.personId=null});
+ if(can('med','view'))q('📁','ملفات المرضى','#s-med',()=>{MS.tab='files';MS.caseId=null;MS.personId=null});
+ if(can('med','view'))q('🚑','القوافل وتقاريرها','#s-med',()=>{MS.tab='convoys';MS.caseId=null;MS.convoyId=null});
+ if(can('pharm','add'))q('🛒','خطة شراء الأدوية','#s-pharm',()=>{PS.tab='reorder';PS.rxId=null});
  if(can('fin','view'))q('💵','الإيرادات والتبرعات','#s-rev');
  if(qa.children.length)app.append(qa);
  /* المؤشرات الطبية والصيدلية */
@@ -2232,6 +2284,224 @@ function reorderView(host){const P=LS.get('rop',{w:90,l:14,r:30,s:'0.95'});const
     el('p','','«صالح للاستخدام» محسوب بمحاكاة الصرف بالأقرب انتهاءً أولًا: الكمية اللي هتنتهي صلاحيتها قبل ما تتصرف بمعدل الطلب الحالي ما بتتحسبش رصيد.'),
     el('p','','الكمية المقترحة = المستوى المستهدف − الصالح للاستخدام، وتظهر فقط لما الصالح ينزل عن نقطة إعادة الطلب. أدوية بدون طلب سابق بتعتمد على الحد الأدنى المسجل.'));b.append(dt)},out)}
  run()}
+
+/* ================= مرحلتان: مدخل البيانات ← الصيدلي، ملف المريض بالمجلدات، تقارير القوافل ================= */
+function mtable(heads,rows,empty){if(!rows.length)return el('p','empty',empty||'لا توجد بيانات');const w=el('div','wrap mt'),t=el('table'),hd=el('thead'),tr=el('tr');heads.forEach(h=>tr.append(el('th','',h)));hd.append(tr);t.append(hd);const b=el('tbody');
+ rows.forEach(r=>{const tr2=el('tr');r.forEach(c=>{const td=el('td');if(c&&c.nodeType)td.append(c);else td.textContent=c==null||c===''?'—':c;tr2.append(td)});b.append(tr2)});t.append(b);w.append(t);return w}
+const STG={waiting:['ينتظر الصيدلي','st-short'],prescribed:['وصفة لم تُصرف','st-none'],partial:['صرف جزئي','st-short'],done:['تم الصرف','st-ok']};
+const ageOf=b=>{if(!b)return'';const d=new Date(b),n=new Date();let a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;return a>=0?a+' سنة':''};
+const visitStage=v=>!v.rx?'waiting':v.rx.count===0?'prescribed':v.rx.status==='dispensed'?'done':'partial';
+function kv(l,v,dir){const d=el('div');d.append(el('span','',l));const b=el('b','',v==null||v===''?'—':String(v));if(dir)b.dir=dir;d.append(b);return d}
+function printCard(lines,title){const old=document.getElementById('pv');if(old)old.remove();const pv=el('div','pcard');pv.id='pv';const lg=el('img');lg.src=LOGO;lg.alt='';lg.style.height='54px';pv.append(lg,el('h2','',title));
+ lines.forEach(([l,v])=>{const p=el('p');p.append(el('b','',l+': '),document.createTextNode(v||'—'));pv.append(p)});document.body.append(pv);document.body.classList.add('pp');
+ const done=()=>{document.body.classList.remove('pp');pv.remove();window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>window.print(),50)}
+let DRUGS=null;
+async function loadDrugs(force){if(DRUGS&&!force)return DRUGS;try{DRUGS=(await MQ('v_drug_stock?select=drug_id,name_ar,strength,available_qty&order=name_ar')).map(x=>({id:x.drug_id,n:x.name_ar+(x.strength?' '+x.strength:''),a:+x.available_qty}))}
+ catch(e){try{DRUGS=(await MQ('drugs?select=id,name_ar,strength&active=eq.true&order=name_ar')).map(x=>({id:x.id,n:x.name_ar+(x.strength?' '+x.strength:''),a:null}))}catch(e2){DRUGS=[]}}return DRUGS}
+function defConvoy(){const k=LS.get('ik:keep',{});const open=MCV.filter(x=>x.status==='planned'||x.status==='running');if(k.convoy_id&&open.some(x=>x.id===k.convoy_id))return k.convoy_id;
+ const t=new Date().toISOString().slice(0,10);const r=open.find(x=>x.status==='running')||open.filter(x=>x.convoy_date<=t).sort((a,b)=>a.convoy_date<b.convoy_date?1:-1)[0]||open.slice().sort((a,b)=>a.convoy_date>b.convoy_date?1:-1)[0];return r?r.id:''}
+/* بحث موحد بالكود أو الرقم القومي أو الاسم */
+function patSearch(onPick,ph){const w=el('div','psearch'),qi=el('input'),res=el('div','picks');qi.type='search';qi.className='msearch';qi.placeholder=ph||'كود المريض (PRS-…) أو الرقم القومي أو الاسم';qi.setAttribute('aria-label','بحث عن مريض');w.append(qi,res);let tm,seq=0;
+ const go=async()=>{const q=qi.value.trim();const my=++seq;if(q.length<2){res.textContent='';return}try{const L=await MRPC('fn_patient_search',{p_q:q,p_limit:12});if(my!==seq)return;res.textContent='';
+   if(!L.length){res.append(el('p','note','لا يوجد مريض مطابق.'));return}
+   L.forEach(x=>{const b=el('button','pick');b.type='button';const t=el('div','pk-t');t.append(el('b','',x.full_name),el('span','pk-c',x.person_code));b.append(t,el('span','',(x.national_id_masked||'بدون رقم قومي')+(x.phone?' • '+x.phone:'')+' • '+x.visits+' زيارة'+(x.last_convoy?' • آخرها: '+x.last_convoy:'')));b.onclick=()=>onPick(x);res.append(b)});
+   if(L.length===1&&L[0].rank===1&&qi.dataset.auto)onPick(L[0])}catch(e){res.textContent=e.message}};
+ qi.oninput=()=>{clearTimeout(tm);tm=setTimeout(go,280)};qi.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(tm);qi.dataset.auto='1';go().then(()=>delete qi.dataset.auto)}};w.focus=()=>qi.focus();return w}
+
+/* ---------- قسم الحالات (مدخل البيانات) ---------- */
+function medDraw(box){box.textContent='';
+ if(MS.caseId){caseFile(box);return}
+ const T=[];if(can('med','add'))T.push(['reg','🩺 تسجيل زيارة']);T.push(['files','📁 ملفات المرضى'],['convoys','🚑 القوافل'],['report','📊 التقارير']);if(can('med','add')&&can('pharm','add'))T.push(['cases','🗂️ الحالات والأسر']);
+ if(!T.some(t=>t[0]===MS.tab))MS.tab=T[0][0];
+ box.append(mtabs(T,MS.tab,k=>{MS.tab=k;MS.convoyId=null;MS.personId=null;medDraw(box)}));
+ const b=el('div','tabbody');box.append(b);
+ ({reg:()=>regView(b,box),files:()=>MS.personId?patientFile(b,MS.personId,'view',()=>medDraw(box),()=>{MS.personId=null;medDraw(box)}):filesView(b,box),cases:()=>casesList(b,box),convoys:()=>MS.convoyId?convoyScreen(b,box):convoysList(b,box),report:()=>reportsView(b,box)})[MS.tab]()}
+function filesView(host,box){const c=el('div','card mcard');c.append(el('h3','','ابحث عن ملف مريض'),patSearch(x=>{MS.personId=x.person_id;medDraw(box)}));host.append(c);setTimeout(()=>c.querySelector('input').focus(),50)}
+/* تسجيل زيارة: خطوتان */
+const RG={step:0,d:{},res:null};
+function regReset(){RG.step=0;RG.res=null;RG.d={convoy_id:defConvoy(),specialties:[],priority:'2'}}
+async function regView(host,box){if(!RG.d.specialties)regReset();if(!RG.d.convoy_id)RG.d.convoy_id=defConvoy();
+ const W=el('div','wiz');host.append(W);
+ function draw(){W.textContent='';if(RG.res){W.append(doneCard());return}
+  const S=['المريض','القافلة والتخصصات'],sp=el('ol','steps s2');S.forEach((t,i)=>{const li=el('li','st'+(i<RG.step?' done':i===RG.step?' on':''));li.append(el('span','sn',i<RG.step?'✓':String(i+1)),el('span','sl',t));if(i<RG.step){li.tabIndex=0;li.setAttribute('role','button');li.onclick=()=>{RG.step=i;draw()}}sp.append(li)});
+  sp.style.setProperty('--p',RG.step);W.append(sp);const pane=el('div','wpane');W.append(pane);(RG.step?stepVisit:stepPat)(pane)}
+ function stepPat(p){if(RG.d.person_id){const s=el('div','card mcard chosen');s.append(el('span','ok-ic','✓'));const t=el('div');t.append(el('b','',RG.d.person_label),el('p','note','مريض مسجل — هتتفتح له زيارة جديدة (مجلد جديد) بنفس الكود، أو تتضاف التخصصات لزيارته لو مسجل على نفس القافلة.'));s.append(t,mbtn('تغيير',()=>{delete RG.d.person_id;draw()},'alt'));p.append(s);
+   const n=el('div','wnav');n.append(el('span','grow'),mbtn('التالي: القافلة والتخصصات ←',()=>{RG.step=1;draw()},'primary'));p.append(n);return}
+  const c=el('div','card mcard');c.append(el('h3','','ابحث عن المريض أولًا (بالكود أو الرقم القومي) لتفادي التكرار'));const ps=patSearch(x=>{RG.d={...RG.d,person_id:x.person_id,person_label:x.full_name+' — '+x.person_code};draw()});c.append(ps);p.append(c);
+  const mk=(k,l,o)=>Object.assign({k,l},o||{});
+  const f=mform([mk('full_name','الاسم بالكامل',{req:1,w:'w2'}),mk('national_id','الرقم القومي (14 رقم)',{dir:'ltr',ml:14}),mk('phone','الهاتف',{dir:'ltr'}),mk('gender','النوع',{opts:[['M','ذكر'],['F','أنثى']]}),mk('birth_date','تاريخ الميلاد',{type:'date'}),
+   mk('governorate_code','المحافظة',{opts:mopt('governorate')}),mk('priority','الأولوية',{opts:[['1','عالية'],['2','متوسطة'],['3','منخفضة']]})],RG.d,'التالي: القافلة والتخصصات ←',async d=>{
+   if(d.national_id&&!/^\d{14}$/.test(d.national_id))throw new Error('الرقم القومي يجب أن يكون 14 رقمًا');
+   if(d.national_id){const ex=await MRPC('fn_patient_search',{p_q:d.national_id,p_limit:3});const m=ex.find(x=>x.rank===1);if(m){RG.d={...RG.d,person_id:m.person_id,person_label:m.full_name+' — '+m.person_code};toast('الرقم القومي مسجل بالفعل باسم '+m.full_name+' — تم اختيار ملفه بدل التكرار');draw();return}}
+   Object.assign(RG.d,d);RG.step=1;draw()});
+  f.querySelector('.mfb .btn').classList.add('primary');const h=el('div','card mcard');h.append(el('h3','','أو سجّل مريضًا جديدًا'),f);p.append(h);setTimeout(()=>ps.focus(),50)}
+ function stepVisit(p){const c=el('div','card mcard');c.append(el('h3','','الزيارة: '+(RG.d.person_id?RG.d.person_label:RG.d.full_name+' (جديد)')));
+  const cs=el('select');cs.setAttribute('aria-label','القافلة');const o0=el('option','','— اختر القافلة —');o0.value='';cs.append(o0);cvOpts().forEach(([v,l])=>{const o=el('option','',l);o.value=v;cs.append(o)});cs.value=RG.d.convoy_id||'';cs.onchange=()=>{RG.d.convoy_id=cs.value};
+  const lc=el('label','mfi w2');lc.append(el('span','','القافلة *'),cs);
+  const chips=el('div','spchips');chips.setAttribute('role','group');chips.setAttribute('aria-label','التخصصات');
+  mopt('specialty').forEach(([code,lab])=>{const b=el('button','spc');b.type='button';b.textContent=lab;const on=()=>RG.d.specialties.includes(code);b.setAttribute('aria-pressed',on());b.onclick=()=>{if(on())RG.d.specialties=RG.d.specialties.filter(x=>x!==code);else RG.d.specialties.push(code);b.setAttribute('aria-pressed',on());cnt.textContent=RG.d.specialties.length?RG.d.specialties.length+' تخصص مختار':'لم يُختر تخصص'};chips.append(b)});
+  const cnt=el('span','note',RG.d.specialties.length?RG.d.specialties.length+' تخصص مختار':'لم يُختر تخصص');
+  const ls=el('div','mfi w2');ls.append(el('span','','التخصصات اللي هيكشف فيها * (اختار واحد أو أكتر)'),chips,cnt);
+  const cp=el('textarea');cp.rows=2;cp.setAttribute('aria-label','الشكوى');cp.value=RG.d.complaint||'';cp.oninput=()=>{RG.d.complaint=cp.value};const lp=el('label','mfi w2');lp.append(el('span','','الشكوى (اختياري)'),cp);
+  const g=el('div','mf');g.append(lc,ls,lp);c.append(g);if(!MCV.some(x=>x.status==='planned'||x.status==='running'))c.append(el('p','warn','مفيش قوافل مخططة أو جارية. أضف قافلة من تبويب «القوافل» الأول.'));
+  const er=el('div');c.append(er);p.append(c);
+  const n=el('div','wnav');n.append(mbtn('→ السابق',()=>{RG.step=0;draw()},'alt'),el('span','grow'));const sv=mbtn('✓ حفظ الزيارة',async()=>{er.textContent='';
+   if(!RG.d.convoy_id){er.append(el('div','warn','اختر القافلة'));return}if(!RG.d.specialties.length){er.append(el('div','warn','اختر تخصصًا واحدًا على الأقل'));return}
+   sv.disabled=true;try{const pl={...RG.d};delete pl.person_label;if(pl.person_id)['full_name','national_id','phone','gender','birth_date','governorate_code'].forEach(k=>delete pl[k]);
+    RG.res=await MRPC('fn_register_visit',{p:pl});LS.set('ik:keep',{...LS.get('ik:keep',{}),convoy_id:RG.d.convoy_id,specs:RG.d.specialties});draw()}catch(e){er.append(el('div','warn',e.message));sv.disabled=false}},'primary');n.append(sv);p.append(n)}
+ function doneCard(){const r=RG.res,c=el('div','card mcard donec');c.append(el('div','big-ok','✓'),el('h2','',r.existing_visit?'المريض مسجل على القافلة دي بالفعل':'تم تسجيل الزيارة'));
+  const code=el('div','pcode');code.append(el('span','','كود المريض'),(()=>{const b=el('b','',r.person_code);b.dir='ltr';return b})());c.append(code);
+  const g=el('div','g');g.append(kv('المريض',r.full_name),kv('الزيارة',r.visit_no+' (رقم '+r.visit_seq+')'),kv('القافلة',r.convoy+' — '+r.convoy_date),kv(r.existing_visit?'تخصصات اتضافت':'التخصصات',(r.added||[]).join('، ')||'لا جديد'));c.append(g);
+  c.append(el('p','note','الخطوة الجاية عند الصيدلي: يبحث بكود المريض أو الرقم القومي ويكتب التشخيص والوصفة ويصرف.'));
+  const a=el('div','mfb');a.append(mbtn('➕ تسجيل مريض جديد',()=>{const cv=RG.d.convoy_id;regReset();RG.d.convoy_id=cv;draw()},'primary'),mbtn('🖨️ طباعة كارت المريض',()=>printCard([['كود المريض',r.person_code],['الاسم',r.full_name],['القافلة',r.convoy+' — '+r.convoy_date],['الزيارة',r.visit_no+' (رقم '+r.visit_seq+')'],['التخصصات',(r.added||[]).join('، ')]],'كارت مريض — فرحتنا'),'alt'),
+   mbtn('📁 فتح ملف المريض',()=>{MS.tab='files';MS.personId=r.person_id;regReset();medDraw(box)},'alt'));c.append(a);return c}
+ draw()}
+
+/* ---------- ملف المريض: مجلد لكل زيارة ---------- */
+async function patientFile(host,personId,mode,re,back,focusVisit){host.append(skel(2));let F;try{F=await MRPC('fn_patient_file',{p_person:personId});if(mode==='pharm')await loadDrugs(true)}catch(e){host.textContent='';host.append(el('div','warn',e.message));return}
+ host.textContent='';const P=F.person,V=F.visits||[];
+ const top=el('div','mfb');if(back)top.append(mbtn('→ رجوع',back,'alt'));top.append(el('span','grow'),mbtn('🔄 تحديث',re,'alt sm'));host.append(top);
+ const hd=el('div','card mcard phead2'),av=el('div','pav',(P.name||'؟').trim()[0]);const t=el('div','pht');t.append(el('h2','',P.name),(()=>{const s=el('div','pmeta');[P.code,P.gender==='M'?'ذكر':P.gender==='F'?'أنثى':'',ageOf(P.birth_date),P.governorate,P.phone].filter(Boolean).forEach(x=>s.append(el('span','',x)));return s})());
+ const nid=el('div','pnid');nid.append(el('span','','الرقم القومي'));const nb=el('b','',P.nid||'—');nb.dir='ltr';nid.append(nb);
+ if(P.nid&&can('med','approve')){const rv=mbtn('إظهار',async()=>{try{nb.textContent=await MRPC('fn_reveal_national_id',{p_person:P.id});rv.remove();setTimeout(()=>{nb.textContent=P.nid},15000)}catch(e){toast(e.message)}},'sm alt');nid.append(rv)}
+ hd.append(av,t,nid);host.append(hd);
+ if(!V.length){host.append(el('p','empty','لا توجد زيارات مسجلة لهذا المريض بعد.'+(F.legacy_exams?' (له '+F.legacy_exams+' كشف قديم مسجل قبل نظام الزيارات في تبويب الحالات)':'')));return}
+ let sel=focusVisit&&V.find(v=>v.id===focusVisit)||V[0];
+ const lay=el('div','pfile'),fl=el('div','folders'),det=el('div','vdet');lay.append(fl,det);host.append(lay);
+ fl.append(el('div','fl-h','الزيارات ('+V.length+')'));
+ V.forEach(v=>{const b=el('button','folder'+(v===sel?' on':''));b.type='button';const s=visitStage(v);b.append(el('span','f-ic','📁'),(()=>{const d=el('div','f-t');d.append(el('b','','زيارة '+v.seq+' — '+v.convoy.title),el('span','',v.date+' • '+v.exams.map(e=>e.label).join('، ')));return d})(),mchip(STG[s][0],STG[s][1]));
+  b.onclick=()=>{sel=v;fl.querySelectorAll('.folder').forEach(x=>x.classList.remove('on'));b.classList.add('on');drawV()};fl.append(b)});
+ function drawV(){det.textContent='';const v=sel;const h=el('div','vh');h.append(el('h3','','📁 زيارة '+v.seq+' — '+v.no),mchip(STG[visitStage(v)][0],STG[visitStage(v)][1]));det.append(h);
+  const g=el('div','g');g.append(kv('القافلة',v.convoy.title+' ('+v.convoy.code+')'),kv('التاريخ',v.date),kv('الشكوى',v.complaint),kv('الوصفة',v.rx?v.rx.no+' — صرف '+v.rx.count+' من '+v.rx.max:'لم تُكتب بعد'));const gc=el('div','card mcard');gc.append(g);det.append(gc);
+  if(mode==='pharm'&&can('pharm','add'))pharmEdit(det,v,re);else viewVisit(det,v)}
+ drawV()}
+function viewVisit(det,v){det.append(el('h4','','الكشوفات والتشخيص'),mtable(['التخصص','الطبيب','التشخيص','القرار'],v.exams.map(e=>[e.label,e.doctor,e.diagnosis||mchip('لم يُسجل بعد','st-done'),e.decision])));
+ const lab=id=>(v.exams.find(e=>e.id===id)||{}).label;
+ det.append(el('h4','','الوصفة والصرف'));
+ if(!v.rx){det.append(el('p','empty','الصيدلي لم يكتب الوصفة بعد.'));return}
+ det.append(mtable(['الدواء','التخصص','الجرعة','التكرار','المدة','المطلوب','المصروف'],v.rx.items.map(i=>[i.drug,lab(i.exam_id),i.dose,i.frequency,i.days,qn(i.qty),mchip(qn(i.given),+i.given>=+i.qty?'st-ok':+i.given>0?'st-short':'st-none')])),
+  mtable(['عملية الصرف','التاريخ','الصيدلي','القيمة ج','الحالة'],(v.rx.dispenses||[]).map(x=>[x.no,String(x.at).slice(0,16).replace('T',' '),x.by,qn(x.value),x.status==='active'?'نشطة':'ملغاة'+(x.reason?' ('+x.reason+')':'')]),'لم يُصرف شيء بعد'))}
+/* شاشة الصيدلي للزيارة: تشخيص لكل تخصص + وصفة واحدة + صرف */
+function pharmEdit(det,v,re){let dirty=false;const mark=()=>{dirty=true;sb.classList.add('pulse');dw.classList.add('dim');note.classList.remove('hide')};
+ const locked=v.rx&&v.rx.locked;
+ const dc=el('div','card mcard');dc.append(el('h4','','1) التشخيص لكل تخصص'));const dx={};
+ v.exams.forEach(e=>{const w=el('label','mfi dxi');const ta=el('textarea');ta.rows=2;ta.value=e.diagnosis||'';ta.placeholder='تشخيص '+e.label;ta.setAttribute('aria-label','تشخيص '+e.label);ta.oninput=mark;dx[e.id]=ta;w.append(el('span','','🩺 '+e.label+(e.doctor?' — '+e.doctor:'')),ta);dc.append(w)});det.append(dc);
+ const rc=el('div','card mcard');rc.append(el('h4','','2) الوصفة (كل أدوية الزيارة)'));
+ const items=(v.rx?v.rx.items:[]).map(i=>({...i}));const tb=el('div');rc.append(tb);
+ const spOpts=v.exams.map(e=>[e.id,e.label]);
+ const drawItems=()=>{tb.textContent='';if(!items.length){tb.append(el('p','empty','لم تُضف أدوية بعد.'));return}
+  tb.append(mtable(['الدواء','التخصص','الجرعة','مرات يوميًا / التكرار','المدة (يوم)','الكمية','الرصيد',''],items.map((it,k)=>{const dg=(DRUGS||[]).find(x=>x.id===it.drug_id)||{n:it.drug,a:null};const given=+it.given||0;
+   const ss=el('select');ss.setAttribute('aria-label','التخصص');const z=el('option','','—');z.value='';ss.append(z);spOpts.forEach(([a,b])=>{const o=el('option','',b);o.value=a;ss.append(o)});ss.value=it.exam_id||'';ss.onchange=()=>{it.exam_id=ss.value||null;mark()};
+   const inp=(f,w,type)=>{const i=el('input');i.type=type||'text';i.value=it[f]==null?'':it[f];i.style.width=w;i.setAttribute('aria-label',f);i.oninput=()=>{it[f]=type==='number'?(i.value===''?null:+i.value):i.value;mark()};if(type==='number'){i.min=f==='qty'?Math.max(given,0.01):1;i.step='any'}return i};
+   const av=dg.a;const ch=av==null?'—':mchip(av>=(+it.qty-given)?'متوفر ('+qn(av)+')':av>0?'جزئي ('+qn(av)+')':'غير متوفر',av>=(+it.qty-given)?'st-ok':av>0?'st-short':'st-none');
+   const del=given>0||locked?(given>0?mchip('صُرف '+qn(given),'st-ok'):''):mbtn('حذف',()=>{items.splice(k,1);mark();drawItems()},'sm alt');
+   if(locked)return [dg.n,(spOpts.find(o=>o[0]===it.exam_id)||[])[1],it.dose,it.frequency,it.days,qn(it.qty),ch,del];
+   return [dg.n,ss,inp('dose','70px'),inp('frequency','110px'),inp('days','70px','number'),inp('qty','80px','number'),ch,del]})))};
+ drawItems();
+ if(!locked){const fr=el('div','rxadd'),ds=el('select'),es=el('select'),dose=el('input'),fq=el('input'),dy=el('input'),qt=el('input');
+  ds.setAttribute('aria-label','الدواء');const o0=el('option','','— اختر الدواء —');o0.value='';ds.append(o0);(DRUGS||[]).forEach(x=>{const o=el('option','',x.n+(x.a==null?'':' — متاح '+qn(x.a)));o.value=x.id;ds.append(o)});
+  es.setAttribute('aria-label','التخصص');spOpts.forEach(([a,b])=>{const o=el('option','',b);o.value=a;es.append(o)});
+  [[dose,'الجرعة (مثال 1)','text'],[fq,'مرات يوميًا','number'],[dy,'المدة بالأيام','number'],[qt,'الكمية','number']].forEach(([i,l,t])=>{i.type=t;i.placeholder=l;i.setAttribute('aria-label',l);if(t==='number'){i.min=0;i.step='any'}});
+  const auto=()=>{const a=parseFloat(dose.value),b=+fq.value,c=+dy.value;if(a>0&&b>0&&c>0&&!qt.dataset.man)qt.value=Math.ceil(a*b*c)};[dose,fq,dy].forEach(i=>i.oninput=auto);qt.oninput=()=>{qt.dataset.man=qt.value?'1':''};
+  const er=el('p','warn hide');const add=mbtn('➕ إضافة',()=>{er.classList.add('hide');const q=+qt.value;if(!ds.value){er.textContent='اختر الدواء';er.classList.remove('hide');return}if(!(q>0)){er.textContent='اكتب الكمية، أو الجرعة × مرات يوميًا × الأيام لحسابها تلقائيًا';er.classList.remove('hide');return}
+   if(items.some(x=>x.drug_id===ds.value)){er.textContent='الدواء موجود في الوصفة؛ عدّل كميته في الجدول';er.classList.remove('hide');return}
+   items.push({drug_id:ds.value,exam_id:es.value||null,dose:dose.value.trim(),frequency:fq.value?fq.value+' مرات يوميًا':'',days:dy.value?+dy.value:null,qty:q,given:0});[dose,fq,dy,qt].forEach(i=>{i.value='';delete i.dataset.man});ds.value='';mark();drawItems();ds.focus()},'');
+  const lab=(t,i)=>{const w=el('label','mfi');w.append(el('span','',t),i);return w};fr.classList.add('rx7');fr.append(lab('الدواء',ds),lab('التخصص',es),lab('الجرعة',dose),lab('مرات يوميًا',fq),lab('المدة (يوم)',dy),lab('الكمية',qt),add);rc.append(fr,er);
+  if(!(DRUGS||[]).length)rc.append(el('p','note','لا توجد أدوية مسجلة؛ أضفها من تبويب «الأدوية والرصيد».'))}
+ else rc.append(el('p','note','الوصفة مقفولة (اكتمل صرفها أو وصلت 3 مرات صرف). التشخيص لسه ممكن يتعدّل.'));
+ det.append(rc);
+ const bar=el('div','savebar'),msg=el('div'),note=el('span','note hide','فيه تعديلات لم تُحفظ');const sb=mbtn('💾 حفظ التشخيص والوصفة',async()=>{msg.textContent='';sb.disabled=true;try{
+   const pl={visit_id:v.id,diagnoses:v.exams.map(e=>({exam_id:e.id,diagnosis:dx[e.id].value})),items:locked?[]:items.map(i=>({id:i.id||null,drug_id:i.drug_id,qty:i.qty,dose:i.dose,frequency:i.frequency,duration_days:i.days,exam_id:i.exam_id}))};
+   if(locked)delete pl.items;
+   const r=await MRPC('fn_pharm_save',{p:pl});toast(r.rx_no?'تم حفظ الوصفة '+r.rx_no:'تم حفظ التشخيص');PS.visitId=v.id;re()}catch(e){msg.append(el('div','warn',e.message));sb.disabled=false}},'primary');
+ bar.append(sb,note);det.append(bar,msg);
+ const dw=el('div','card mcard');dw.append(el('h4','','3) الصرف'));det.append(dw);
+ if(!v.rx||!v.rx.items.length){dw.append(el('p','empty','احفظ الوصفة الأول، وبعدها يظهر الصرف هنا.'));return}
+ dispBlock(dw,v.rx.id,re,()=>dirty)}
+async function dispBlock(host,rxId,re,isDirty){const box=el('div');host.append(box);box.append(skel(1));let A,D,R;
+ try{[A,D,R]=await Promise.all([MRPC('fn_rx_availability',{p_rx:rxId}),MQ('v_dispense_log?rx_id=eq.'+rxId+'&order=dispensed_at'),MQ('v_prescription_summary?rx_id=eq.'+rxId)])}catch(e){box.textContent='';box.append(el('div','warn',e.message));return}
+ box.textContent='';R=R[0]||{};const lim=a=>a.fair_share!=null&&+a.fair_share<Math.min(+a.qty_remaining,+a.available);const anyFair=A.some(lim);
+ box.append(mtable(['الدواء','المتبقي','المتاح بالمخزن','الحصة العادلة','حالة السطر'],A.map(a=>[a.drug_name,qn(a.qty_remaining),qn(a.available),a.fair_share==null?'—':mchip(qn(a.fair_share),lim(a)?'st-short':'st-ok'),mchip(AVS[a.status],'st-'+a.status)])));
+ const act=el('div','mfb'),msg=el('div');let fairCk=null;
+ if(R.locked_at)act.append(el('p','note','الوصفة مقفولة: '+(R.status==='dispensed'?'اتصرفت بالكامل ✓':'وصلت للحد الأقصى لمرات الصرف.')));
+ else if(can('pharm','add')&&A.some(a=>+a.qty_remaining>0)){
+  if(anyFair){const l=el('label','ck');fairCk=el('input');fairCk.type='checkbox';fairCk.checked=true;l.append(fairCk,el('span','','صرف الأدوية الناقصة بالحصة العادلة (موصى به) — عشان باقي المرضى المنتظرين ياخدوا نصيبهم حسب الأولوية'));act.append(l)}
+  const L0='💊 صرف المتاح ('+(R.dispense_count||0)+' من '+(R.max_dispenses||3)+')';let armed=false;const b=mbtn(L0,async()=>{if(isDirty&&isDirty()){msg.textContent='';msg.append(el('div','warn','احفظ التعديلات على الوصفة الأول، وبعدين اصرف.'));return}
+   if(!armed){armed=true;b.textContent='اضغط مرة أخرى للتأكيد';b.classList.add('arm');setTimeout(()=>{armed=false;b.textContent=L0;b.classList.remove('arm')},4000);return}
+   b.disabled=true;try{const caps={};if(fairCk&&fairCk.checked)A.filter(lim).forEach(a=>caps[a.item_id]=+a.fair_share);const o=await MRPC('fn_dispense',{p_rx:rxId,p_caps:Object.keys(caps).length?caps:null});
+    toast('تم الصرف '+o.dispense_no+' — القيمة '+qn(o.total_value)+' ج');re()}catch(e){msg.textContent='';msg.append(el('div','warn',e.message));b.disabled=false;armed=false;b.textContent=L0;b.classList.remove('arm')}},'primary');act.append(b)}
+ box.append(act,msg);
+ box.append(el('h4','','عمليات الصرف'),mtable(['الرقم','التاريخ','الصيدلي','البنود','القيمة ج','الحالة',''],D.map(x=>[x.dispense_no,String(x.dispensed_at).slice(0,16).replace('T',' '),x.pharmacist_name,x.items_count,qn(x.total_value),x.status==='active'?'نشطة':'ملغاة'+(x.cancel_reason?' ('+x.cancel_reason+')':''),x.status==='active'&&can('pharm','approve')?cancelBtn(x,re):'']),'لم يُصرف شيء بعد'))}
+
+/* ---------- قسم الصيدلية ---------- */
+function pharmDraw(box){box.textContent='';
+ const T=[['patients','👥 المرضى والوصفات'],['shortage','⚖️ النقص والتوزيع'],['reorder','🛒 خطة الشراء'],['stock','📦 الأدوية والرصيد'],['log','🧾 سجل الصرف'],['report','📊 التقارير']];
+ if(PS.tab==='dispense'&&!PS.rxId)PS.tab='patients';
+ box.append(mtabs(T,PS.tab==='dispense'?'patients':PS.tab,k=>{PS.tab=k;PS.rxId=null;PS.drugId=null;PS.personId=null;pharmDraw(box)}));
+ const b=el('div','tabbody');box.append(b);const re=()=>pharmDraw(box);
+ if(PS.tab==='dispense'&&PS.rxId){dispScreen(b,box);return}
+ ({patients:()=>PS.personId?patientFile(b,PS.personId,'pharm',re,()=>{PS.personId=null;PS.visitId=null;re()},PS.visitId):queueView(b,box),shortage:()=>shortageView(b,box),reorder:()=>reorderView(b),stock:()=>PS.drugId?drugScreen(b,box):stockList(b,box),log:()=>dispLog(b),report:()=>reportsView(b,box)})[PS.tab]()}
+async function queueView(host,box){await loadCV();const c=el('div','card mcard');c.append(el('h3','','ابحث عن المريض بالكود أو الرقم القومي'));
+ const ps=patSearch(x=>{PS.personId=x.person_id;PS.visitId=null;pharmDraw(box)});c.append(ps);host.append(c);setTimeout(()=>ps.focus(),50);
+ const bar=el('div','mfb'),cs=el('select');cs.setAttribute('aria-label','القافلة');const o0=el('option','','كل القوافل (آخر 30 يوم)');o0.value='';cs.append(o0);cvOpts(true).forEach(([v,l])=>{const o=el('option','',l);o.value=v;cs.append(o)});
+ cs.value=PS.qcv===undefined?defConvoy():PS.qcv;const flt=el('select');flt.setAttribute('aria-label','المرحلة');[['','كل المراحل'],['waiting','ينتظر الصيدلي'],['prescribed','وصفة لم تُصرف'],['partial','صرف جزئي'],['done','تم الصرف']].forEach(([v,l])=>{const o=el('option','',l);o.value=v;flt.append(o)});flt.value=PS.qst||'';
+ bar.append(el('b','','قائمة الانتظار:'),cs,flt,mbtn('🔄',()=>load(),'alt sm'));host.append(bar);const out=el('div');host.append(out);
+ cs.onchange=()=>{PS.qcv=cs.value;load()};flt.onchange=()=>{PS.qst=flt.value;load()};
+ async function load(){await mlist(async b=>{let L=await MRPC('fn_pharm_queue',{p_convoy:cs.value||null});const cnt={};L.forEach(x=>cnt[x.stage]=(cnt[x.stage]||0)+1);if(flt.value)L=L.filter(x=>x.stage===flt.value);b.textContent='';
+   const t=el('div','tiles');Object.keys(STG).forEach(k=>t.append(tile(STG[k][0],cnt[k]||0,'',null,{waiting:'t-or',prescribed:'t-pk',partial:'t-or',done:'t-gn'}[k])));b.append(t);
+   b.append(mtable(['المريض','الكود','القافلة','التخصصات','الوصفة','المرحلة',''],L.map(x=>[x.full_name,x.person_code,x.convoy_title,x.specialties,x.rx_no,mchip(STG[x.stage][0],STG[x.stage][1]),mbtn(x.stage==='waiting'?'كتابة الوصفة':'فتح',()=>{PS.personId=x.person_id;PS.visitId=x.visit_id;pharmDraw(box)},x.stage==='waiting'?'sm':'sm alt')]),'لا توجد زيارات'))},out)}
+ load()}
+
+/* ---------- القوافل: تقرير + تخطيط + تخصصات ---------- */
+async function convoyScreen(host,box){host.append(skel(2));let c,SP;
+ try{c=(await MQ('convoys?id=eq.'+MS.convoyId+'&select=*'))[0];SP=await MQ('convoy_specialties?convoy_id=eq.'+MS.convoyId+'&order=specialty_code')}catch(e){host.textContent='';host.append(el('div','warn',e.message));return}
+ host.textContent='';const re=()=>medDraw(box);if(!c){host.append(el('div','warn','القافلة غير موجودة'));return}
+ const top=el('div','mfb');top.append(mbtn('→ كل القوافل',()=>{MS.convoyId=null;re()},'alt'));if(can('med','edit'))top.append(mbtn('تعديل بيانات القافلة',()=>convoyForm(fh,c,re),'alt'));
+ if(can('med','add'))top.append(mbtn('🩺 تسجيل زيارة على القافلة',()=>{regReset();RG.d.convoy_id=c.id;MS.tab='reg';MS.convoyId=null;re()},'primary'));
+ if(can('pharm','view'))top.append(mbtn('💊 قائمة انتظار الصيدلية',()=>{PS.tab='patients';PS.qcv=c.id;PS.personId=null;location.hash='s-pharm'},'alt'));
+ const fh=el('div');host.append(top,fh);
+ const h=el('div','card mcard cvhead');const g=el('div','g');g.append(kv('الكود',c.convoy_code),kv('التاريخ',c.convoy_date),kv('المكان',c.place),kv('المحافظة',mlab('governorate',c.governorate_code)),kv('الحالة',CVS[c.status]),kv('المرضى المتوقعون',c.expected_patients),kv('مدة العمل',c.shift_minutes+' دقيقة'));
+ h.append(el('h2','','🚑 '+c.title),g);host.append(h);
+ MS.cvTab=MS.cvTab||'rep';const tabs=mtabs([['rep','📊 تقرير القافلة'],['plan','🧮 التخطيط والسعة'],['spec','👨‍⚕️ التخصصات والأطباء']],MS.cvTab,k=>{MS.cvTab=k;convoyScreen((host.textContent='',host),box)});host.append(tabs);
+ const body=el('div','tabbody');host.append(body);
+ if(MS.cvTab==='rep')convoyReport(body,c,box);
+ else if(MS.cvTab==='spec'){const sc=el('div','card mcard');sc.append(el('h3','','التخصصات والأطباء المخططون'));
+  sc.append(mtable(['التخصص','عدد الأطباء','دقائق الكشف للمريض','أسماء الأطباء',''],SP.map(x=>[mlab('specialty',x.specialty_code),x.doctors,qn(x.minutes_per_patient),x.doctor_names,can('med','edit')?mbtn('حذف',async()=>{try{await MDEL('convoy_specialties','id=eq.'+x.id);convoyScreen((host.textContent='',host),box)}catch(e){toast(e.message)}},'sm alt'):'']),'لم تُحدد تخصصات بعد'));
+  if(can('med','add')){const mk=(k,l,o)=>Object.assign({k,l},o||{});sc.append(mform([mk('specialty_code','التخصص',{opts:mopt('specialty').filter(o=>!SP.some(x=>x.specialty_code===o[0])),req:1}),mk('doctors','عدد الأطباء',{type:'number',min:0,req:1}),mk('minutes_per_patient','دقائق الكشف للمريض',{type:'number',min:1,step:'0.5'}),mk('doctor_names','أسماء الأطباء')],{doctors:1,minutes_per_patient:10},'إضافة تخصص',async v=>{v.convoy_id=c.id;if(!v.minutes_per_patient)v.minutes_per_patient=10;await MPOST('convoy_specialties',v,'id');convoyScreen((host.textContent='',host),box)}))}
+  body.append(sc)}
+ else convoyPlan(body,c)}
+function convoyPlan(host,c){const pc=el('div','card mcard');pc.append(el('h3','','تخطيط سعة القافلة (الحل الأمثل للأطباء والأدوية)'));
+ const bar=el('div','mfb'),ex=el('input'),ut=el('select');ex.type='number';ex.min=0;ex.placeholder='عدد المرضى المتوقع';ex.setAttribute('aria-label','عدد المرضى المتوقع');if(c.expected_patients!=null)ex.value=c.expected_patients;
+ [['0.75','استغلال 75% (انتظار أقل)'],['0.85','استغلال 85% (متوازن)'],['0.9','استغلال 90% (أطباء أقل)']].forEach(([v,l])=>{const o=el('option','',l);o.value=v;ut.append(o)});ut.value='0.85';ut.setAttribute('aria-label','نسبة استغلال وقت الطبيب');
+ const out=el('div');bar.append(ex,ut,mbtn('احسب الخطة',()=>run(),''));pc.append(bar,out);host.append(pc);
+ async function run(){await mlist(async b=>{const r=await MRPC('fn_convoy_plan',{p_convoy:c.id,p_expected:ex.value===''?null:+ex.value,p_utilization:+ut.value});b.textContent='';
+   b.append(el('p','note','أساس العدد المتوقع: '+r.basis+' ('+fmt(r.expected)+' مريض). نسبة الإقبال على كل تخصص من '+fmt(r.history_exams)+' كشف سابق'+(r.history_exams?'':' — لا يوجد تاريخ، فتم التقسيم بالتساوي على التخصصات المخططة')+'.'));
+   b.append(mtable(['التخصص','الأطباء المطلوبون','المخطط','الفرق','انتظار متوقع بالمخطط','انتظار بالعدد المطلوب','مرضى متوقعون','نسبة الإقبال','دقائق/مريض'],(r.specialties||[]).map(s=>[s.label,s.doctors_needed,s.doctors_planned==null?'—':s.doctors_planned,
+    s.doctors_planned==null?mchip('غير مخطط','st-none'):mchip(s.gap>=0?(s.gap?'+'+s.gap+' زيادة':'مطابق'):s.gap+' عجز',s.gap>=0?'st-ok':'st-none'),s.wait_minutes==null?(s.doctors_planned?mchip('طابور لا ينتهي','st-none'):'—'):qn(s.wait_minutes)+' د',s.wait_with_needed==null?'—':qn(s.wait_with_needed)+' د',qn(s.patients),qn(s.share)+'%',qn(s.minutes)]),'لا توجد تخصصات بعد'));
+   b.append(el('h4','','الأدوية المتوقع صرفها في القافلة'),mtable(['الدواء','الاحتياج المتوقع','المتاح يوم القافلة','العجز'],(r.drugs||[]).map(d=>[d.drug,qn(d.expected_qty),qn(d.available),+d.shortfall>0?mchip(qn(d.shortfall),'st-none'):mchip('يكفي','st-ok')]),'لا توجد وصفات سابقة كافية لتقدير الاحتياج'));
+   const dt=el('details','how');dt.append(el('summary','','طريقة الحساب'),el('p','','الأطباء المطلوبون لكل تخصص = ⌈(المرضى المتوقعون × دقائق الكشف) ÷ (مدة العمل × نسبة الاستغلال)⌉.'),el('p','','وقت الانتظار بنموذج طوابير M/M/c (Erlang C) بافتراض وصول المرضى عشوائيًا على مدار مدة العمل. «طابور لا ينتهي» = الأطباء المخططون لا يكفون الحمل المتوقع.'),el('p','','احتياج كل دواء = متوسط الكمية المطلوبة منه لكل كشف سابق من نفس التخصص × المرضى المتوقعين في التخصص. دي تقديرات بتدق كل ما البيانات تزيد.'));b.append(dt)},out)}
+ run()}
+async function convoyReport(host,c,box){await mlist(async b=>{const r=await MRPC('fn_convoy_report',{p_convoy:c.id});b.textContent='';const T=r.totals;
+  const t=el('div','tiles');t.append(tile('المرضى',+T.patients,fmt(T.new_patients)+' جديد • '+fmt(T.returning)+' متكرر',null,'t-pu'),tile('الكشوفات',+T.exams,fmt(T.diagnosed)+' بتشخيص',null,'t-gn'),tile('في انتظار الصيدلي',+T.waiting,'بدون وصفة بعد',null,+T.waiting?'t-or':'t-gn'),
+   tile('الوصفات',+T.rx,fmt(T.rx_full)+' مكتملة • '+fmt(T.rx_partial)+' جزئي • '+fmt(T.rx_none)+' لم تُصرف',null,'t-pk'),tile('قيمة العلاج المصروف',+T.value,'التكلفة: '+fmt(T.cost)+' ج',null,'t-gn',x=>fmt(x)+' ج'),
+   tile('نسبة تلبية الطلب',+T.qty_requested?Math.round(100*T.qty_dispensed/T.qty_requested)+'%':null,fmt(T.qty_dispensed)+' من '+fmt(T.qty_requested)+' وحدة',null,'t-pu'));b.append(t);
+  const ch=el('div','charts');ch.append(chartCard('الكشوفات حسب التخصص','',r.by_specialty.length?hBars(r.by_specialty.map(x=>({label:x.label,n:x.exams}))):el('p','empty','لا كشوفات')));
+  const gn=r.gender;ch.append(chartCard('الفئات العمرية والنوع','',(()=>{const w=el('div');w.append(hBars(r.ages.map(x=>({label:x.band,n:x.n})),'#f6a01a'));const m=el('div','mini');[['ذكور',gn.M],['إناث',gn.F],['بدون نوع',gn.unknown],['بدون تاريخ ميلاد',r.ages_unknown]].forEach(([l,v])=>{const z=el('div','mr');z.append(el('span','',l),el('b','',fmt(v)));m.append(z)});w.append(m);return w})()));
+  b.append(ch);
+  b.append(el('h3','','أكثر التشخيصات'),mtable(['التخصص','التشخيص','عدد المرضى'],r.diagnoses.map(x=>[x.specialty,x.diagnosis,x.n]),'لم تُسجل تشخيصات بعد'));
+  b.append(el('h3','','العلاج: المطلوب والمصروف'),mtable(['الدواء','المطلوب','المصروف','غير المُلبّى','مرضى','القيمة ج'],r.drugs.map(x=>[x.drug,qn(x.requested),qn(x.dispensed),+x.unmet>0?mchip(qn(x.unmet),'st-none'):mchip('0','st-ok'),x.patients,qn(x.value)]),'لم تُكتب وصفات بعد'));
+  b.append(el('h3','','المرضى ('+r.patients.length+')'),mtable(['الكود','الاسم','الزيارة','التخصصات','التشخيص','الوصفة','القيمة ج',''],r.patients.map(x=>[x.code,x.name,x.seq===1?'أولى':'رقم '+x.seq,x.specialties,x.diagnosis,x.rx?mchip(x.rx+' — '+(RXS[x.rx_status]||''),'rx-'+x.rx_status):mchip('ينتظر الصيدلي','st-short'),qn(x.value),
+   mbtn('الملف',()=>{if(can('pharm','add')&&!can('med','add')){PS.tab='patients';PS.personId=x.person_id;location.hash='s-pharm'}else{MS.tab='files';MS.personId=x.person_id;MS.convoyId=null;medDraw(box)}},'sm alt')]),'لا مرضى مسجلين على القافلة'));
+  b.append(el('p','note','للطباعة أو حفظ PDF استخدم «طباعة وتصدير» أعلى الصفحة.'))},host)}
+function reportsView(host,box){const c=el('div','card mcard');c.append(el('h3','','ملخص القوافل'));const bar=el('div','mfb'),f1=el('input'),f2=el('input');f1.type=f2.type='date';const y=new Date().getFullYear();f1.value=y+'-01-01';f2.value=(y+1)+'-12-31';f1.setAttribute('aria-label','من');f2.setAttribute('aria-label','إلى');
+ const out=el('div');bar.append(el('span','','من'),f1,el('span','','إلى'),f2,mbtn('عرض',()=>run(),''));c.append(bar,out);host.append(c);
+ const open=id=>{MS.tab='convoys';MS.convoyId=id;MS.cvTab='rep';if(location.hash!=='#s-med')location.hash='s-med';else medDraw(box)};
+ async function run(){await mlist(async b=>{const L=await MRPC('fn_convoys_summary',{p_from:f1.value||null,p_to:f2.value||null});b.textContent='';
+   const s=k=>L.reduce((a,x)=>a+(+x[k]||0),0);const t=el('div','tiles');t.append(tile('القوافل',L.length,'',null,'t-pu'),tile('المرضى',s('patients'),fmt(s('new_patients'))+' أول زيارة',null,'t-gn'),tile('الكشوفات',s('exams'),'',null,'t-pu'),tile('قيمة العلاج المصروف',s('dispensed_value'),'',null,'t-gn',x=>fmt(x)+' ج'));b.append(t);
+   b.append(mtable(['القافلة','التاريخ','الحالة','المرضى','أول زيارة','الكشوفات','بانتظار الصيدلي','الوصفات','قيمة الصرف ج',''],L.map(x=>[x.title+' ('+x.convoy_code+')',x.convoy_date,mchip(CVS[x.status],'cv-'+x.status),x.patients,x.new_patients,x.exams,+x.waiting?mchip(x.waiting,'st-short'):'0',x.rx,qn(x.dispensed_value),mbtn('التقرير',()=>open(x.convoy_id),'sm alt')]),'لا قوافل في الفترة'))},out)}
+ run();const r2=el('div','card mcard');r2.append(el('h3','','تقرير طبي حسب الفترة'));const h2=el('div');r2.append(h2);host.append(r2);medReport(h2)}
+/* الصورة القديمة للهيدر */
+let HEROBG=null;function heroBg(){if(HEROBG!==null)return HEROBG;try{const t=el('header','top');t.style.cssText='position:absolute;width:0;height:0;overflow:hidden;visibility:hidden';const p=el('div','pic');t.append(p);document.body.append(t);HEROBG=getComputedStyle(p).backgroundImage||'';t.remove()}catch(e){HEROBG=''}return HEROBG}
 
 const _r9=route;route=function(){_r9();uiPost()};
 boot();
