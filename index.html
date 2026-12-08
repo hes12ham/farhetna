@@ -496,6 +496,12 @@ details.how{margin-top:12px;background:var(--bg);border-radius:14px;padding:10px
 
 .folder:hover{transform:translateY(-2px)}
 @media (max-width:640px){.mcard .g{grid-template-columns:1fr 1fr!important;gap:8px}.mcard .g>div{padding:8px 10px}.mcard .g b{font-size:14px}}
+.rgbar .msearch{flex:1 1 280px}.chips2{display:inline-flex;flex-wrap:wrap;gap:4px}.chips2 .chip{font-size:11.5px}
+.chip.cat-A{background:#fde7f1;color:#a3004f;font-weight:800}.chip.cat-B{background:#fff4e0;color:#9a5b00;font-weight:800}.chip.cat-C{background:#eaf7e4;color:#2f7a16;font-weight:800}
+.steps.s5{grid-template-columns:repeat(5,1fr)}.steps.s5::before{inset-inline:10%}.steps.s5::after{inset-inline-start:10%;width:calc(80% * var(--p))}
+.flagbox{border-color:#f6d38a;background:#fffaf0}.notes-pre{white-space:pre-wrap;font:inherit;font-size:13.5px;color:#4a4257;margin:0;line-height:1.8}
+.prog{height:10px;background:var(--bg);border-radius:6px;overflow:hidden;margin:12px 0 6px;box-shadow:inset 0 0 0 1px var(--ln)}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pu),var(--pk));transition:width .3s}
+@media (max-width:560px){.steps.s5 .sl{font-size:10.5px}}
 
 .pbar{display:flex;gap:10px;align-items:center;margin:6px 0}.nop{width:34px;text-align:center}.nop input{width:18px;height:18px}#pv{display:none}.pbox:empty{display:none}.pbox .grid{margin-bottom:6px}.pbox h3,.view h3{margin:14px 0 6px;font-size:16px}
 @media print{body.pp #app,body.pp .sb,body.pp .toast{display:none!important}body.pp #pv{display:block!important;padding:12px}.nop,.pbar{display:none!important}.tabs,.sb,.toast,.back,.acts,.plus,.addt,button.x,.top .pic{display:none!important}body{background:#fff}.card{box-shadow:none;border:1px solid #ccc}}
@@ -531,6 +537,7 @@ const SECS=[
  ['rep','📚','التقارير','تقارير مالية وتبرعات ومنح ومخازن شهرية وسنوية',1,[],'c3'],
  ['hr','👥','شؤون العاملين (HR)','قاعدة بيانات الموظفين',1,[],'c1'],
  ['ben','🧑‍🤝‍🧑','قاعدة بيانات المستفيدين','سجلات الحالات',1,[],'c2'],
+ ['reg','🗂️','سجل الحالات','سجل الحالات الاجتماعية والبحث والدعم',1,[],'c1'],
  ['med','🩺','الحالات والكشوفات','بحث الحالات، الكشوفات، الوصفات',1,[],'c2'],
  ['pharm','💊','الصيدلية والصرف','الصرف، الأدوية، الرصيد، التقارير',1,[],'c3'],
  ['inv','📦','المخزون والمشتريات','الأصناف والمشتريات وأذون الصرف والعهد والجرد',1,[],'c3'],
@@ -586,7 +593,7 @@ const isAdmin=()=>!!me&&me.role==='super_admin';
 const can=(sec,act)=>isAdmin()||!!(perms[sec]&&perms[sec][act]);
 const rid=()=>crypto.randomUUID();
 const secOfPage=k=>k==='schedule'?'sched':k==='db_hr'?'hr':'acts';
-const secOfSection=id=>({sched:'sched',hr:'hr',budget:'acts',ben:'ben',acts:'acts',monthly:'acts',rev:'fin',exp:'fin',rep:'fin',grants:'grants',med:'med',pharm:'pharm'})[id]||(EXTRA_IDS.includes(id)?id:null);
+const secOfSection=id=>({sched:'sched',hr:'hr',budget:'acts',ben:'ben',acts:'acts',monthly:'acts',rev:'fin',exp:'fin',rep:'fin',grants:'grants',med:'med',pharm:'pharm',reg:'ben'})[id]||(EXTRA_IDS.includes(id)?id:null);
 
 function emptyState(){const b=clone(CFG);Object.values(b.pages).forEach(p=>{(p.tables||[]).forEach(t=>t.rows=[]);if(p.table)p.table.rows=[]});return{pages:b.pages,order:b.order,extra:{},log:[],mig:4}}
 
@@ -907,7 +914,7 @@ function addTabs(){if(!me)return;const h=location.hash.slice(1),cur=h.startsWith
  app.prepend(n);const on=n.querySelector('.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'center'})}
 
 /* ---- مصفوفة الصلاحيات (لمدير النظام) ---- */
-const PSEC=[['acts','الأنشطة والمشروعات (وتشمل الميزانية والمستفيدين)'],['sched','الخطة الزمنية'],['hr','شؤون العاملين'],['inv','المخزون والمشتريات'],['tasks','المهام'],['risk','المخاطر'],['vol','المتطوعون والشركاء'],['arch','الأرشيف'],['dec','القرارات'],['med','الحالات والكشوفات الطبية'],['pharm','الصيدلية والصرف']];
+const PSEC=[['acts','الأنشطة والمشروعات (وتشمل الميزانية والمستفيدين)'],['sched','الخطة الزمنية'],['hr','شؤون العاملين'],['inv','المخزون والمشتريات'],['tasks','المهام'],['risk','المخاطر'],['vol','المتطوعون والشركاء'],['arch','الأرشيف'],['dec','القرارات'],['ben','المستفيدون وسجل الحالات'],['med','الحالات والكشوفات الطبية'],['pharm','الصيدلية والصرف']];
 const PACT=[['view','can_view','عرض'],['add','can_add','إضافة'],['edit','can_edit','تعديل'],['delete','can_delete','حذف'],['approve','can_approve','اعتماد']];
 function permMatrix(v){
  v.append(el('h2','','صلاحيات الأدوار على الأقسام'));
@@ -1387,7 +1394,7 @@ async function drugScreen(host,box){host.append(el('p','empty','جارٍ الت�
 function adjBtn(x,re){const w=el('span');w.append(mbtn('تسوية',()=>{w.textContent='';const q=el('input');q.type='number';q.step='0.01';q.placeholder='± كمية';q.setAttribute('aria-label','قيمة التسوية');const rs=el('select');[['adjust','تسوية جرد'],['damage','تالف']].forEach(([k,l])=>{const o=el('option','',l);o.value=k;rs.append(o)});const n=el('input');n.placeholder='السبب';n.setAttribute('aria-label','سبب التسوية');
   const ok=mbtn('تأكيد',async()=>{try{let v=+q.value;if(rs.value==='damage'&&v>0)v=-v;await MRPC('fn_adjust_stock',{p_batch:x.id,p_delta:v,p_reason:rs.value,p_note:n.value});toast('تم تسجيل التسوية');re()}catch(e){toast(e.message)}},'sm alt');w.append(q,rs,n,ok)},'sm alt'));return w}
 
-function viewSec(id){const s=SECS.find(x=>x[0]===id);if(!s)return null;if(id==='med'||id==='pharm'){const dn=denied(id);if(dn)return dn;return id==='med'?medView(s):pharmView(s)}if(id==='users'&&!isAdmin()){const d=el('section','view');d.append(el('div','warn','هذا القسم لمدير النظام فقط.'));return d}const dn=denied(secOfSection(id));if(dn)return dn;const v=el('section','view');
+function viewSec(id){const s=SECS.find(x=>x[0]===id);if(!s)return null;if(id==='reg'){const dn=denied('ben');if(dn)return dn;return rgsView(s)}if(id==='med'||id==='pharm'){const dn=denied(id);if(dn)return dn;return id==='med'?medView(s):pharmView(s)}if(id==='users'&&!isAdmin()){const d=el('section','view');d.append(el('div','warn','هذا القسم لمدير النظام فقط.'));return d}const dn=denied(secOfSection(id));if(dn)return dn;const v=el('section','view');
  v.append(el('h1','',s[1]+' '+s[2]));chip(v,s[4],s[4]?'متاح للتعديل':'قيد التطوير');CTXSEC=secOfSection(id)||'acts';if(id==='grants')grantsBlock(v);monthlyBlock(v,id);
  if(id==='acts'){v.append(el('h2','','الأنشطة'),actsGrid(true))}
  else if(id==='sched'){const p=P('schedule'),t=p.table;calcs=[];const sc=t.cols.find(c=>c.k==='s');if(sc&&!sc.o)sc.o=SCH_ST.slice();const dc=t.cols.find(c=>c.k==='d');if(dc)dc.sd=1;
@@ -1845,7 +1852,7 @@ function benWarn(v,p){const t=p.tables.find(x=>x.id==='bens');if(!t)return;const
  if(d1.length)v.append(el('div','warn','رقم قومي مكرر لأكثر من مستفيد: '+d1.join('، ')));
  if(d2.length)v.append(el('div','warn','اسم + هاتف مكرر (قد يكون نفس الشخص): '+d2.map(k=>k.split('|')[0]).join('، ')))}
 
-const SECPORT={acts:'acts',sched:'plan',monthly:'plan',tasks:'plan',risk:'plan',dec:'plan',budget:'fin',rev:'fin',exp:'fin',kpi:'rep',rep:'rep',hr:'hr',ben:'ben',med:'ben',pharm:'stock',inv:'stock',vol:'vol',arch:'arch',grants:'grants',audit:'sys',users:'sys'};
+const SECPORT={acts:'acts',sched:'plan',monthly:'plan',tasks:'plan',risk:'plan',dec:'plan',budget:'fin',rev:'fin',exp:'fin',kpi:'rep',rep:'rep',hr:'hr',ben:'ben',reg:'ben',med:'ben',pharm:'stock',inv:'stock',vol:'vol',arch:'arch',grants:'grants',audit:'sys',users:'sys'};
 const secVis=s=>!(s[0]==='users'&&!isAdmin())&&!(s[0]==='audit'&&false)&&(!secOfSection(s[0])||can(secOfSection(s[0]),'view'));
 const customOf=id=>st.order.filter(k=>k!=='db_hr'&&st.pages[k]&&st.pages[k].u&&st.pages[k].portal===id);
 const secsOf=id=>SECS.filter(s=>SECPORT[s[0]]===id&&secVis(s)),portN=id=>secsOf(id).length+customOf(id).length;
@@ -2502,6 +2509,110 @@ function reportsView(host,box){const c=el('div','card mcard');c.append(el('h3','
  run();const r2=el('div','card mcard');r2.append(el('h3','','تقرير طبي حسب الفترة'));const h2=el('div');r2.append(h2);host.append(r2);medReport(h2)}
 /* الصورة القديمة للهيدر */
 let HEROBG=null;function heroBg(){if(HEROBG!==null)return HEROBG;try{const t=el('header','top');t.style.cssText='position:absolute;width:0;height:0;overflow:hidden;visibility:hidden';const p=el('div','pic');t.append(p);document.body.append(t);HEROBG=getComputedStyle(p).backgroundImage||'';t.remove()}catch(e){HEROBG=''}return HEROBG}
+
+/* ================= سجل الحالات الاجتماعي ================= */
+const normAr=s=>String(s||'').replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
+const FLG={invalid_nid:['رقم قومي غير صحيح','st-none'],no_nid:['بدون رقم قومي','st-short'],dup_merged:['مكرر مدموج','st-short'],no_phone:['بدون تليفون','st-done'],bad_phone:['تليفون غير صحيح','st-short'],no_address:['بدون عنوان','st-done']};
+const RSTG={new:'جديدة',explored:'تم الاستكشاف',decided:'تم القرار',supported:'تم الدعم',closed:'مغلقة'};
+const RSTC={new:'st-done',explored:'cv-planned',decided:'st-short',supported:'st-ok',closed:'cv-cancelled'};
+const SUPT=['مادي','اطعام','عيني','مشاريع','وصلات مياه','سقف','طبي','تجهيز عرايس'];
+const EDS=['قبل المدرسة','ابتدائي','اعدادي','ثانوي','جامعي','لا يدرس'];
+const RG2={tab:'list',f:{q:'',cat:'',gov:'',stage:'',flag:'',batch:''},caseId:null,page:0};
+const flagChips=fl=>{const w=el('span','chips2');(fl||[]).forEach(f=>w.append(mchip((FLG[f]||[f])[0],(FLG[f]||[0,'st-done'])[1])));return w};
+function rgsView(s){const v=el('section','view');v.append(el('h1','',s[1]+' '+s[2]));CTXSEC='ben';const box=el('div');v.append(box);box.append(skel(3));mlLoad().catch(()=>{}).then(()=>rgsDraw(box));return v}
+function rgsDraw(box){box.textContent='';if(RG2.caseId){rgsCase(box);return}
+ const T=[['list','🗂️ السجل'],['review','⚠️ تحتاج مراجعة'],['report','📊 تقارير السجل']];if(isAdmin())T.push(['import','⬆️ استيراد']);
+ box.append(mtabs(T,RG2.tab,k=>{RG2.tab=k;RG2.page=0;rgsDraw(box)}));const b=el('div','tabbody');box.append(b);
+ ({list:()=>rgsList(b,box,false),review:()=>rgsList(b,box,true),report:()=>rgsReport(b),import:()=>rgsImport(b)})[RG2.tab]()}
+async function rgsList(host,box,review){const F=RG2.f;const bar=el('div','mfb rgbar');
+ const qi=el('input');qi.type='search';qi.className='msearch';qi.placeholder='الاسم أو كود المؤسسة (10001) أو الرقم القومي أو التليفون';qi.setAttribute('aria-label','بحث في السجل');qi.value=F.q;
+ const sel=(k,l,opts)=>{const s=el('select');s.setAttribute('aria-label',l);const o=el('option','',l);o.value='';s.append(o);opts.forEach(([v,t])=>{const x=el('option','',t);x.value=v;s.append(x)});s.value=F[k]||'';s.onchange=()=>{F[k]=s.value;RG2.page=0;load()};return s};
+ bar.append(qi,sel('cat','كل الفئات',[['A','فئة A'],['B','فئة B'],['C','فئة C']]),sel('gov','كل المحافظات',mopt('governorate')),sel('stage','كل المراحل',Object.entries(RSTG)),sel('flag',review?'كل علامات المراجعة':'كل العلامات',Object.entries(FLG).map(([k,v])=>[k,v[0]])));
+ if(can('ben','add')||can('med','add'))bar.append(mbtn('➕ حالة جديدة',()=>rgsNew(host,box),'primary'));
+ const out=el('div');host.append(bar,out);let tm;qi.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{F.q=qi.value.trim();RG2.page=0;load()},350)};
+ async function load(){await mlist(async b=>{let f='v_registry?select=case_id,case_code,legacy_codes,category,full_name,national_id_masked,phone,governorate,members_count,village,stage,data_flags,list_years,medical_visits&order=category.asc.nullslast,full_name.asc&limit=51&offset='+(RG2.page*50);
+   if(F.cat)f+='&category=eq.'+F.cat;if(F.gov)f+='&governorate_code=eq.'+F.gov;if(F.stage)f+='&stage=eq.'+F.stage;
+   if(F.flag)f+='&data_flags=cs.{'+F.flag+'}';else if(review)f+='&data_flags=neq.{}';
+   const q=F.q,dg=q.replace(/\D/g,'');
+   if(q){if(/^\d{4,5}$/.test(q))f+='&legacy_codes=cs.{'+q+'}';
+    else if(dg.length>=6||/^(PRS|CASE|VST)-/i.test(q)){const L=await MRPC('fn_patient_search',{p_q:q,p_limit:50});if(!L.length){b.textContent='';b.append(el('p','empty','لا نتائج'));return}f+='&person_id=in.('+L.map(x=>x.person_id).join(',')+')'}
+    else f+='&name_norm=ilike.*'+encodeURIComponent(normAr(q).replace(/\s+/g,'*'))+'*'}
+   const L=await MQ(f);const more=L.length>50;b.textContent='';
+   b.append(mtable(['كود المؤسسة','الاسم','الفئة','المحافظة / القرية','الأفراد','التليفون','المرحلة','علامات',''],L.slice(0,50).map(x=>[(x.legacy_codes||[]).join('، ')||x.case_code,x.full_name+(x.medical_visits?' 🩺':''),x.category?mchip(x.category,'cat-'+x.category):'—',[x.governorate,x.village].filter(Boolean).join(' / '),x.members_count,x.phone,mchip(RSTG[x.stage]||x.stage,RSTC[x.stage]),flagChips(x.data_flags),mbtn('فتح',()=>{RG2.caseId=x.case_id;rgsDraw(box)},'sm alt')]),review?'لا توجد حالات تحتاج مراجعة ✓':'لا توجد نتائج'));
+   const pg=el('div','mfb');if(RG2.page>0)pg.append(mbtn('→ السابق',()=>{RG2.page--;load()},'alt sm'));pg.append(el('span','note','صفحة '+(RG2.page+1)));if(more)pg.append(mbtn('التالي ←',()=>{RG2.page++;load()},'alt sm'));b.append(pg)},out)}
+ load()}
+function rgsNew(host,box){const mk=(k,l,o)=>Object.assign({k,l},o||{});const w=el('div');
+ const f=mform([mk('full_name','الاسم بالكامل',{req:1,w:'w2'}),mk('national_id','الرقم القومي (14 رقم)',{dir:'ltr',ml:14}),mk('phone','التليفون',{dir:'ltr'}),mk('category','الفئة',{opts:[['A','A'],['B','B'],['C','C']]}),mk('governorate_code','المحافظة',{opts:mopt('governorate')}),
+  mk('village','القرية'),mk('address','العنوان بالتفصيل',{w:'w2'}),mk('members_count','عدد الأفراد',{type:'number',min:1}),mk('marital_status','الحالة الاجتماعية',{opts:['متزوج','متزوجة','أرمل','أرملة','مطلق','مطلقة','أعزب','آنسة'].map(x=>[x,x])}),mk('spouse_name','اسم الزوج/الزوجة'),mk('requested_support','الدعم المطلوب',{type:'area',w:'w2'})],{},'حفظ الحالة',async d=>{
+  if(d.national_id&&!/^\d{14}$/.test(d.national_id))throw new Error('الرقم القومي يجب أن يكون 14 رقمًا');
+  if(d.national_id){const ex=await MRPC('fn_patient_search',{p_q:d.national_id,p_limit:3});const m=ex.find(x=>x.rank===1);if(m)throw new Error('الرقم القومي مسجل بالفعل باسم '+m.full_name+' ('+m.person_code+') — ابحث عنه في السجل')}
+  const p=(await MPOST('persons',{full_name:d.full_name,national_id:d.national_id,phone:d.phone,governorate_code:d.governorate_code,address:d.address},'id'))[0];
+  const fm=(await MPOST('families',{head_person_id:p.id,governorate_code:d.governorate_code,address:d.address,village:d.village,members_count:d.members_count},'id'))[0];
+  await MPOST('family_members',{family_id:fm.id,person_id:p.id,relation_code:'R01',is_head:true},'id');
+  const fl=[];if(!d.national_id)fl.push('no_nid');if(!d.phone)fl.push('no_phone');
+  const c=(await MPOST('cases',{person_id:p.id,family_id:fm.id,need_type:'مساعدة اجتماعية',category:d.category,marital_status:d.marital_status,spouse_name:d.spouse_name,requested_support:d.requested_support,data_flags:fl},'id,case_code'))[0];
+  toast('تم تسجيل الحالة '+c.case_code);RG2.caseId=c.id;rgsDraw(box)},()=>w.remove());
+ w.append(mcard('حالة جديدة في السجل',f));host.prepend(w);f.inp.full_name.focus()}
+async function rgsCase(box){box.append(skel(2));let c,K,A;
+ try{c=(await MQ('v_registry?case_id=eq.'+RG2.caseId))[0];const cc=(await MQ('cases?id=eq.'+RG2.caseId+'&select=notes,case_description,requested_support,explored_at,exploration,decided_at,decision,category,batch_label'))[0];Object.assign(c,cc);
+  K=await MQ('case_children?case_id=eq.'+RG2.caseId+'&order=created_at');A=await MQ('case_activities?case_id=eq.'+RG2.caseId+'&order=benefit_date.desc')}catch(e){box.textContent='';box.append(el('div','warn',e.message));return}
+ box.textContent='';const re=()=>rgsDraw(box);const ed=can('ben','edit')||can('med','edit'),ad=can('ben','add')||can('med','add');
+ const top=el('div','mfb');top.append(mbtn('→ رجوع للسجل',()=>{RG2.caseId=null;re()},'alt'));if(c.medical_visits)top.append(mbtn('🩺 الملف الطبي ('+c.medical_visits+' زيارة)',()=>{MS.tab='files';MS.personId=c.person_id;location.hash='s-med'},'alt'));box.append(top);
+ const hd=el('div','card mcard phead2'),av=el('div','pav',(c.full_name||'؟').trim()[0]),t=el('div','pht');t.append(el('h2','',c.full_name));const mt=el('div','pmeta');
+ [(c.legacy_codes||[]).length?'كود المؤسسة: '+c.legacy_codes.join('، '):c.case_code,c.category?'فئة '+c.category:'',c.governorate,c.village,c.members_count?c.members_count+' أفراد':'',c.gender==='M'?'ذكر':c.gender==='F'?'أنثى':'',ageOf(c.birth_date),(c.list_years||[]).length?'كشف '+c.list_years.join('، '):''].filter(Boolean).forEach(x=>mt.append(el('span','',x)));t.append(mt);
+ const nid=el('div','pnid');nid.append(el('span','','الرقم القومي'));const nb=el('b','',c.national_id_masked||(c.raw_national_id?'غير صحيح: '+c.raw_national_id:'—'));nb.dir='ltr';nid.append(nb);
+ if(c.national_id_masked&&can('med','approve')){const rv=mbtn('إظهار',async()=>{try{nb.textContent=await MRPC('fn_reveal_national_id',{p_person:c.person_id});rv.remove()}catch(e){toast(e.message)}},'sm alt');nid.append(rv)}
+ hd.append(av,t,nid);box.append(hd);
+ /* علامات المراجعة */
+ if((c.data_flags||[]).length){const r=el('div','card mcard flagbox');r.append(el('h4','','⚠️ تحتاج مراجعة'),flagChips(c.data_flags));
+  if(c.data_flags.includes('invalid_nid')||c.data_flags.includes('no_nid')){const w=el('div','mfb'),i=el('input');i.dir='ltr';i.maxLength=14;i.placeholder='الرقم القومي الصحيح (14 رقم)';i.setAttribute('aria-label','الرقم القومي الصحيح');if(c.raw_national_id)i.value=c.raw_national_id.replace(/\D/g,'');
+   w.append(i,mbtn('حفظ الرقم القومي',async()=>{const v=i.value.trim();if(!/^\d{14}$/.test(v)){toast('الرقم القومي 14 رقم');return}try{await MPATCH('persons','id=eq.'+c.person_id,{national_id:v});await MPATCH('cases','id=eq.'+c.case_id,{data_flags:c.data_flags.filter(f=>f!=='invalid_nid'&&f!=='no_nid'),raw_national_id:null});toast('تم حفظ الرقم القومي');re()}catch(e){toast(e.message)}},'sm'));if(ed)r.append(w)}
+  if(c.data_flags.includes('dup_merged')&&ed)r.append(el('p','note','الحالة كانت مسجلة أكتر من مرة في الإكسيل بنفس الرقم القومي واتدمجت. راجع الأسماء والعناوين في الملاحظات تحت، وبعدها اضغط «تمت المراجعة».'),mbtn('✓ تمت مراجعة الدمج',async()=>{await MPATCH('cases','id=eq.'+c.case_id,{data_flags:c.data_flags.filter(f=>f!=='dup_merged')});re()},'sm alt'));
+  box.append(r)}
+ /* المسار */
+ const order=['new','explored','decided','supported','closed'],ci=order.indexOf(c.stage);const st=el('ol','steps s5');order.forEach((k,i)=>{const li=el('li','st'+(i<ci?' done':i===ci?' on':''));li.append(el('span','sn',i<ci?'✓':String(i+1)),el('span','sl',RSTG[k]));st.append(li)});st.style.setProperty('--p',Math.max(0,ci)/4);box.append(st);
+ const T=[['path','🧭 البحث والقرار'],['support','🤝 سجل الدعم ('+A.length+')'],['kids','🎒 الأبناء والتعليم ('+K.length+')'],['data','📝 البيانات الأساسية']];RG2.ctab=RG2.ctab||'path';
+ box.append(mtabs(T,RG2.ctab,k=>{RG2.ctab=k;re()}));const b=el('div','tabbody');box.append(b);const mk=(k,l,o)=>Object.assign({k,l},o||{});
+ const stageOf=(v,hasSup)=>c.stage==='closed'?'closed':hasSup?'supported':v.decision?'decided':(v.exploration||v.explored_at)?'explored':'new';
+ if(RG2.ctab==='path'){
+  const f=mform([mk('requested_support','الدعم المطلوب',{type:'area',w:'w2'}),mk('case_description','وصف الحالة',{type:'area',w:'w2'}),mk('explored_at','تاريخ الاستكشاف',{type:'date'}),mk('exploration','نتيجة الاستكشاف',{type:'area'}),mk('decided_at','تاريخ المناقشة والقرار',{type:'date'}),mk('decision','المناقشة والقرار',{type:'area'})],c,'حفظ',async v=>{
+   const p={...v,support_types:types,stage:stageOf(v,A.length>0)};await MPATCH('cases','id=eq.'+c.case_id,p);toast('تم الحفظ');re()});
+  let types=[...(c.support_types||[])];const ch=el('div','spchips');SUPT.forEach(t=>{const bt=el('button','spc');bt.type='button';bt.textContent=t;bt.setAttribute('aria-pressed',types.includes(t));bt.onclick=()=>{types=types.includes(t)?types.filter(x=>x!==t):[...types,t];bt.setAttribute('aria-pressed',types.includes(t))};if(!ed)bt.disabled=true;ch.append(bt)});
+  const lt=el('div','mfi w2');lt.append(el('span','','أنواع الدعم المعتمدة في القرار'),ch);f.insertBefore(lt,f.querySelector('.mfb'));if(!ed)f.querySelectorAll('input,textarea,button').forEach(x=>x.disabled=true);
+  b.append(mcard('مسار البحث والقرار',f));
+  if(ed){const cl=el('div','mfb');cl.append(c.stage==='closed'?mbtn('إعادة فتح الحالة',async()=>{await MPATCH('cases','id=eq.'+c.case_id,{stage:A.length?'supported':c.decision?'decided':(c.exploration||c.explored_at)?'explored':'new',status:'open',closed_at:null});re()},'alt'):mbtn('إغلاق الحالة',async()=>{await MPATCH('cases','id=eq.'+c.case_id,{stage:'closed',status:'closed',closed_at:new Date().toISOString().slice(0,10)});re()},'alt'));b.append(cl)}}
+ else if(RG2.ctab==='support'){
+  if(ad)b.append(mcard('تسجيل دعم',mform([mk('support_type','نوع الدعم',{opts:SUPT.map(x=>[x,x]),req:1}),mk('benefit_date','التاريخ',{type:'date',req:1}),mk('amount','القيمة / التكلفة (ج)',{type:'number',min:0,step:'0.01'}),mk('activity_label','البيان (مثال: كرتونة رمضان)'),mk('notes','ملاحظات',{w:'w2'})],{benefit_date:new Date().toISOString().slice(0,10)},'إضافة',async v=>{
+   v.case_id=c.case_id;v.activity_label=v.activity_label||v.support_type;await MPOST('case_activities',v,'id');if(c.stage!=='closed')await MPATCH('cases','id=eq.'+c.case_id,{stage:'supported'});toast('تم تسجيل الدعم');re()})));
+  const tot=A.reduce((s,x)=>s+(+x.amount||0),0);b.append(el('p','note','إجمالي الدعم: '+fmt(tot)+' ج في '+A.length+' مرة'),mtable(['التاريخ','النوع','البيان','القيمة ج','ملاحظات',...(ed?['']:[])],A.map(x=>[x.benefit_date,x.support_type?mchip(x.support_type,'cv-planned'):'—',x.activity_label,qn(x.amount),x.notes,...(ed?[mbtn('حذف',async()=>{try{await MDEL('case_activities','id=eq.'+x.id);re()}catch(e){toast(e.message)}},'sm alt')]:[])]),'لا يوجد دعم مسجل'))}
+ else if(RG2.ctab==='kids'){
+  if(ad)b.append(mcard('إضافة ابن/ابنة',mform([mk('child_name','الاسم',{req:1}),mk('stage','المرحلة الدراسية',{opts:EDS.map(x=>[x,x])}),mk('grade','الصف / السنة'),mk('notes','ملاحظات')],{},'إضافة',async v=>{v.case_id=c.case_id;await MPOST('case_children',v,'id');re()})));
+  b.append(mtable(['الاسم','المرحلة','الصف','ملاحظات',''],K.map(x=>[x.child_name,x.stage,x.grade,x.notes,ed?mbtn('حذف',async()=>{await MDEL('case_children','id=eq.'+x.id);re()},'sm alt'):'']),'لا يوجد أبناء مسجلين'))}
+ else{const f=mform([mk('full_name','الاسم',{req:1,w:'w2'}),mk('phone','التليفون',{dir:'ltr'}),mk('category','الفئة',{opts:[['A','A'],['B','B'],['C','C']]}),mk('governorate_code','المحافظة',{opts:mopt('governorate')}),mk('village','القرية'),mk('address','العنوان بالتفصيل',{w:'w2'}),
+   mk('members_count','عدد الأفراد',{type:'number',min:0}),mk('gender','النوع',{opts:[['M','ذكر'],['F','أنثى']]}),mk('birth_date','تاريخ الميلاد',{type:'date'}),mk('marital_status','الحالة الاجتماعية'),mk('spouse_name','اسم الزوج/الزوجة'),mk('health_status','الحالة الصحية'),mk('notes','ملاحظات',{type:'area',w:'w2'})],c,'حفظ البيانات',async v=>{
+   await MPATCH('persons','id=eq.'+c.person_id,{full_name:v.full_name,phone:v.phone,governorate_code:v.governorate_code,address:v.address,gender:v.gender,birth_date:v.birth_date});
+   const fam=(await MQ('cases?id=eq.'+c.case_id+'&select=family_id'))[0];if(fam&&fam.family_id)await MPATCH('families','id=eq.'+fam.family_id,{village:v.village,address:v.address,members_count:v.members_count,governorate_code:v.governorate_code});
+   let fl=(c.data_flags||[]).filter(x=>!['no_phone','bad_phone','no_address'].includes(x));if(!v.phone)fl.push('no_phone');else if(!/^01[0125]\d{8}$/.test(v.phone))fl.push('bad_phone');if(!v.address&&!v.village)fl.push('no_address');
+   await MPATCH('cases','id=eq.'+c.case_id,{category:v.category,marital_status:v.marital_status,spouse_name:v.spouse_name,health_status:v.health_status,notes:v.notes,data_flags:fl});toast('تم الحفظ');re()});
+  if(!ed)f.querySelectorAll('input,textarea,select,button').forEach(x=>x.disabled=true);b.append(mcard('البيانات الأساسية',f))}
+ if(c.notes&&RG2.ctab!=='data'){const n=el('div','card mcard');n.append(el('h4','','ملاحظات'),el('pre','notes-pre',c.notes));box.append(n)}}
+async function rgsReport(host){await mlist(async b=>{const r=await MRPC('fn_registry_report');b.textContent='';const cat=r.by_category||{},stg=r.by_stage||{},fl=r.flags||{};
+  const t=el('div','tiles');t.append(tile('إجمالي الحالات',+r.total,'',null,'t-pu'),tile('فئة A',+(cat.A||0),'',null,'t-pk'),tile('فئة B',+(cat.B||0),'',null,'t-or'),tile('فئة C',+(cat.C||0),'',null,'t-gn'),tile('إجمالي أفراد الأسر',+r.members_total,'',null,'t-pu'),tile('لهم ملف طبي',+r.with_medical,'زاروا قافلة',null,'t-gn'));b.append(t);
+  const ch=el('div','charts');ch.append(chartCard('الحالات حسب المحافظة','',hBars((r.by_gov||[]).slice(0,10).map(x=>({label:x.label,n:x.n})))),chartCard('مراحل الحالات','',hBars(Object.keys(RSTG).map(k=>({label:RSTG[k],n:stg[k]||0})),'#f6a01a')),
+   chartCard('حجم الأسرة','',hBars((r.members||[]).map(x=>({label:x.band+' أفراد',n:x.n})),'#5fb83d')),chartCard('الدفعات والكشوف','',hBars((r.by_batch||[]).slice(0,10).map(x=>({label:x.label,n:x.n})),'#f6017b')));b.append(ch);
+  b.append(el('h3','','الدعم'),mtable(['نوع الدعم','مرات الصرف','حالات','القيمة ج'],(r.given||[]).map(x=>[x.type,x.times,x.cases,qn(x.amount)]),'لم يُسجل دعم فعلي بعد'),
+   el('h3','','أنواع الدعم المعتمدة في القرارات'),mtable(['النوع','حالات'],(r.approved_types||[]).map(x=>[x.type,x.n]),'لا توجد قرارات مسجلة بعد'));
+  b.append(el('h3','','جودة البيانات (تحتاج مراجعة)'),mtable(['العلامة','عدد الحالات'],Object.keys(FLG).map(k=>[mchip(FLG[k][0],FLG[k][1]),fl[k]||0])));
+  const g=r.gender||{},kd=r.children||{};b.append(el('p','note','النوع (من الرقم القومي): ذكور '+fmt(g.M)+' • إناث '+fmt(g.F)+' • غير معروف '+fmt(g.unknown)+'. الأبناء المسجلون: '+(Object.entries(kd).map(([k,v])=>k+' '+v).join(' • ')||'لا يوجد')+'.'),
+   el('p','note','للطباعة أو حفظ PDF استخدم «طباعة وتصدير» أعلى الصفحة.'))},host)}
+function rgsImport(host){const c=el('div','card mcard');c.append(el('h3','','استيراد سجل حالات (ملف JSON المنضّف)'),el('p','note','ارفع ملف farhetna-cases-import.json. الاستيراد على دفعات، وآمن لو اتكرر: أي سجل اترفع قبل كده بيتخطى.'));
+ const fi=el('input');fi.type='file';fi.accept='.json,application/json';fi.setAttribute('aria-label','ملف الاستيراد');const out=el('div');c.append(fi,out);host.append(c);
+ fi.onchange=()=>{const f=fi.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{let R;try{R=JSON.parse(rd.result);if(!Array.isArray(R))throw 0}catch(e){out.textContent='';out.append(el('div','warn','الملف غير صالح'));return}
+  const cnt=k=>R.filter(x=>(x.flags||[]).includes(k)).length;out.textContent='';const g=el('div','tiles');g.append(tile('سجلات',R.length,'',null,'t-pu'),tile('فئة A',R.filter(x=>x.category==='A').length,'',null,'t-pk'),tile('فئة B',R.filter(x=>x.category==='B').length,'',null,'t-or'),tile('فئة C',R.filter(x=>x.category==='C').length,'',null,'t-gn'),tile('رقم قومي غير صحيح',cnt('invalid_nid'),'',null,'t-pk'),tile('مكرر مدموج',cnt('dup_merged'),'',null,'t-or'));out.append(g);
+  const bar=el('div','prog'),fill=el('i');bar.append(fill);const st=el('p','note');const go=mbtn('⬆️ ابدأ الاستيراد',async()=>{go.disabled=true;let tot={imported:0,skipped:0,matched_existing:0};const B=100;
+   try{for(let i=0;i<R.length;i+=B){st.textContent='جارٍ الاستيراد… '+Math.min(i+B,R.length)+' من '+R.length;const r=await MRPC('fn_import_registry',{p_rows:R.slice(i,i+B)});Object.keys(tot).forEach(k=>tot[k]+=+r[k]||0);fill.style.width=(100*Math.min(i+B,R.length)/R.length)+'%'}
+    st.textContent='';const dn=el('div','card mcard donec');dn.append(el('div','big-ok','✓'),el('h3','','تم الاستيراد: '+fmt(tot.imported)+' حالة جديدة'),el('p','note','اتخطّى '+fmt(tot.skipped)+' (مرفوع قبل كده) • اتربط '+fmt(tot.matched_existing)+' بأشخاص موجودين بنفس الرقم القومي'));out.append(dn)}
+   catch(e){st.textContent='';out.append(el('div','warn','توقف الاستيراد: '+e.message+' — تقدر تعيد المحاولة وهيكمل من مكانه.'));go.disabled=false}},'primary');out.append(go,bar,st)};rd.readAsText(f)}}
 
 const _r9=route;route=function(){_r9();uiPost()};
 boot();
